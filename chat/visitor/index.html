@@ -193,7 +193,7 @@ body.lst .base{display:flex}body.qm .base{padding-top:12px}
   <div class="sec"><div class="sh"><h2>실시간 웹캠</h2><small>Live</small></div><div class="cams" id="cams"></div></div>
  </div>
  <div class="panel" id="panel"></div>
- <footer>리조트와 관계없는 비공식 안내예요. 영업시간·요금은 바뀔 수 있으니 방문 전 전화로 확인해 주세요.<br>위치·길안내: 카카오맵 · 지도 데이터 기준 2026-12<br>배경 사진은 AI로 만든 분위기 이미지로, 실제 리조트 사진이 아니에요.<br><span class="draft-stamp">디자인 시안 A · 빌드 2026-12-07 10:50 · 09f235b · 장소 351곳</span></footer>
+ <footer>리조트와 관계없는 비공식 안내예요. 영업시간·요금은 바뀔 수 있으니 방문 전 전화로 확인해 주세요.<br>위치·길안내: 카카오맵 · 지도 데이터 기준 2026-12<br>배경 사진은 AI로 만든 분위기 이미지로, 실제 리조트 사진이 아니에요.<br><span class="draft-stamp">디자인 시안 A · 빌드 2026-12-07 11:39 · 09f235b · 장소 351곳</span></footer>
 </div>
 <nav id="tabs" aria-label="주요 메뉴"><div class="in">
  <button class="tab on" data-home data-tabk="home"><svg class="ic"><use href="#i-house"/></svg>홈</button>
@@ -252,7 +252,7 @@ body.lst .base{display:flex}body.qm .base{padding-top:12px}
   /* 시안 표시 + 시안 목록으로 돌아가기 */
   var LBL={original:'기존',a:'A안',b:'B안',c:'C안'};
   document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('a');d.href='../';d.className='draft-pill';d.setAttribute('aria-label','시안 목록으로');
-    d.innerHTML='‹ 시안 목록 <b>'+(LBL[V]||V)+'</b>';d.title='빌드 2026-12-07 10:50 · 09f235b';document.body.appendChild(d);
+    d.innerHTML='‹ 시안 목록 <b>'+(LBL[V]||V)+'</b>';d.title='빌드 2026-12-07 11:39 · 09f235b';document.body.appendChild(d);
     var st=document.createElement('style');st.textContent='.draft-pill{position:fixed;left:10px;bottom:calc(var(--pill-b,14px) + env(safe-area-inset-bottom));z-index:9999;display:flex;gap:5px;align-items:center;text-decoration:none;background:rgba(17,24,39,.78);color:#fff;border-radius:999px;padding:6px 11px;font:500 11.5px/1.2 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);max-width:46vw}body.pg .draft-pill,body.qm .draft-pill,html.noscroll .draft-pill{display:none}.draft-pill b{background:#fff;color:#111;border-radius:999px;padding:1px 7px;font-weight:700}';document.head.appendChild(st)});
   /* 상세 시트가 열려 있으면 뒤로가기는 시트만 닫기 (앱 코드의 popstate보다 먼저 등록됨) */
   addEventListener('popstate',function(e){if(window.__sheetOpen&&window.__closeSheet){window.__closeSheet(true);e.stopImmediatePropagation()}});
@@ -645,105 +645,143 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
 </script>
 <style>
-/* ===== 현장 채팅 시안 (A안 위에 얹음) ===== */
+/* ===== 현장 채팅 시안 2차 (A안 위에 얹음) ===== */
+/* 시안 목록: 떠 있는 표시(내용을 가림) 대신 화면 맨 위 한 줄 */
+.draft-pill{display:none!important}
+.ck-draftbar{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;background:#060d18;color:var(--gold2);font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.ck-draftbar .ic{width:18px;height:18px}
+.ck-draftbar span{margin-left:auto;font-weight:400;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ck-lock #toTop{display:none!important}
+
+/* 홈: 지금 현장 */
 .ck-sec .sh small{color:var(--gold)}
-.ck-notice{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(205,176,122,.55);background:linear-gradient(135deg,rgba(205,176,122,.16),rgba(205,176,122,.04));border-radius:16px;padding:14px 15px}
+.ck-notice{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(205,176,122,.6);background:linear-gradient(135deg,rgba(205,176,122,.18),rgba(205,176,122,.05));border-radius:16px;padding:12px 14px}
 .ck-notice .ic{width:22px;height:22px;color:var(--gold2);flex:none;margin-top:1px}
-.ck-notice b{display:block;font-size:12px;letter-spacing:.06em;color:var(--gold2);margin-bottom:3px}
+.ck-notice b{display:block;font-size:12px;letter-spacing:.06em;color:var(--gold2);margin-bottom:2px}
 .ck-notice p{margin:0;font-size:14.5px;line-height:1.5;color:#fff}
-.ck-notice small{display:block;margin-top:4px;font-size:11.5px;color:var(--sub)}
-.ck-feed{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:4px 14px}
-.ck-feed .lab{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);padding:10px 0 4px}
-.ck-feed .lab .ic{width:15px;height:15px}
-.ck-mini{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
-.ck-mini:first-of-type{border-top:0}
-.ck-mini .t{flex:1;min-width:0;color:var(--ink)}.ck-mini .t i{font-style:normal;color:var(--sub);font-size:12px;margin-right:6px}
-.ck-mini time{flex:none;font-size:12px;color:var(--gold2);font-weight:700}
-.ck-open{margin-top:12px;width:100%;height:56px;border-radius:999px;border:0;background:var(--gold2);color:#1b1406;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
-.ck-open .ic{width:20px;height:20px}
-.ck-open span{font-weight:500;font-size:13px;opacity:.75}
+.ck-card{width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid rgba(120,190,255,.38);background:rgba(120,190,255,.07);border-radius:16px;padding:14px 12px 14px 14px;min-height:76px;color:var(--ink)}
+.ck-card:active{transform:scale(.99)}
+.cc-ic{width:46px;height:46px;border-radius:14px;background:var(--gold2);color:#1b1406;display:flex;align-items:center;justify-content:center;flex:none}
+.cc-ic .ic{width:24px;height:24px}
+.cc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cc-t b{font-size:17px;display:flex;align-items:center;gap:8px}
+.cc-t>span{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-t small{font-size:12px;color:var(--sub)}
+.ck-card>.ic{width:22px;height:22px;color:var(--gold2);flex:none}
+.ck-live{font-style:normal;font-size:11.5px;font-weight:700;color:#9fe0b8;display:inline-flex;align-items:center;gap:5px}
+.ck-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.2)}
+.ck-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.ck-quick button{min-height:72px;border:1px solid var(--line);background:var(--bg2);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);padding:6px 2px}
+.ck-quick button .ic{width:24px;height:24px;color:var(--gold2)}
+.ck-quick button:active{border-color:var(--gold)}
 
 /* 공통 꼬리표 */
-.ck-tag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;line-height:18px;white-space:nowrap}
+.ck-tag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;line-height:18px;white-space:nowrap;font-style:normal}
 .ck-tag.v{background:rgba(120,190,255,.14);color:#a9d4ff;border:1px solid rgba(120,190,255,.35)}
 .ck-tag.v .ic{width:12px;height:12px}
+.ck-tag.sm{margin-right:6px;font-size:10.5px;line-height:16px;vertical-align:1px}
 .ck-tag.tp{background:rgba(255,255,255,.08);color:var(--sub)}
 .ck-tag.tp[data-t="주차"]{color:#9fe0b8}.ck-tag.tp[data-t="곤도라"]{color:#f6c98a}.ck-tag.tp[data-t="셔틀"]{color:#c9b6ff}
 
-/* 채팅 화면 */
-#ck{position:fixed;inset:0;z-index:2000;background:var(--bg);display:none;flex-direction:column;color:var(--ink)}
+/* 채팅 화면: 위(뒤로·제목) / 주제 필터 / 목록 / 아래 입력창 */
+#ck{position:fixed;left:0;right:0;top:0;height:100%;height:100dvh;z-index:2000;background:var(--bg);display:none;flex-direction:column;color:var(--ink)}
 #ck.on{display:flex}
 html.ck-lock,html.ck-lock body{overflow:hidden}
-.ck-top{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;border-bottom:1px solid var(--line);background:var(--bg2)}
-.ck-ib{width:48px;height:48px;border:0;background:none;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
-.ck-ib .ic{width:24px;height:24px}
-.ck-ttl{flex:1;min-width:0}.ck-ttl b{display:block;font-family:var(--serif);font-size:18px}.ck-ttl span{font-size:12px;color:var(--sub)}
-.ck-flow{display:flex;gap:4px;padding:8px 12px;background:#13213a;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;font-size:12px;align-items:center}
-.ck-flow::-webkit-scrollbar{display:none}
-.ck-flow em{font-style:normal;color:var(--gold);font-weight:700;margin-right:4px;white-space:nowrap}
-.ck-flow span{white-space:nowrap;padding:5px 9px;border-radius:999px;color:var(--mute);border:1px solid var(--line)}
-.ck-flow span.done{color:var(--gold2);border-color:rgba(205,176,122,.4)}
-.ck-flow span.now{background:var(--gold2);color:#1b1406;border-color:var(--gold2);font-weight:700}
-.ck-flow a{white-space:nowrap;margin-left:auto;color:var(--gold2);font-weight:700;text-decoration:none;padding:5px 4px}
-.ck-chips{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
-.ck-chips::-webkit-scrollbar{display:none}
-.ck-chips button{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14px;font-weight:700;color:var(--sub)}
-.ck-chips button small{font-weight:500;margin-left:4px;color:var(--mute)}
-.ck-chips button.on{background:rgba(205,176,122,.14);border-color:var(--gold);color:var(--gold2)}
-.ck-list{flex:1;overflow-y:auto;padding:12px 12px 20px;-webkit-overflow-scrolling:touch}
-.ck-pin{margin-bottom:14px}
+.ck-top{flex:none;display:flex;align-items:center;gap:4px;padding:calc(env(safe-area-inset-top) + 6px) 6px 6px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.ck-ib{width:48px;height:48px;border:0;background:none;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink);flex:none}
+.ck-ib .ic{width:26px;height:26px}
+.ck-ttl{flex:1;min-width:0}.ck-ttl b{display:block;font-family:var(--serif);font-size:19px;line-height:1.25}.ck-ttl span{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-chips{flex:none;display:grid;grid-template-columns:1.15fr 1fr 1.15fr 1fr 1fr;gap:6px;padding:10px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.ck-chips button{height:44px;padding:0 2px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;font-weight:700;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;min-width:0}
+.ck-chips button small{font-weight:500;font-size:11px;margin-left:3px;color:var(--mute)}
+.ck-chips button .ic{width:14px;height:14px;stroke-width:3}
+.ck-chips button.on{background:var(--gold2);border:2px solid #fff3d6;color:#1b1406;box-shadow:0 0 0 2px rgba(234,214,168,.25)}
+.ck-chips button.on small{color:#5b4a26}
+.ck-body-wrap{flex:1;min-height:0;position:relative}
+.ck-list{position:absolute;inset:0;overflow-y:auto;padding:12px 12px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ck-new{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);height:44px;padding:0 18px;border-radius:999px;border:0;background:#f4f1ea;color:#111;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:2}
+.ck-new[hidden]{display:none}
+.ck-new .ic{width:18px;height:18px}
+.ck-flow{border:1px dashed rgba(205,176,122,.55);border-radius:14px;padding:8px 12px 10px;margin-bottom:12px;font-size:13px}
+.ck-flow .fh{display:flex;align-items:center;justify-content:space-between}
+.ck-flow .fh b{color:var(--gold2);font-size:12.5px}
+.ck-flow .fh button{width:40px;height:40px;margin-right:-8px;border:0;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center}
+.ck-flow .fh .ic{width:18px;height:18px}
+.ck-flow ol{list-style:none;margin:2px 0 6px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.ck-flow li{display:flex;align-items:center;gap:6px;color:var(--mute)}
+.ck-flow li i{font-style:normal;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);font-size:11px;display:flex;align-items:center;justify-content:center}
+.ck-flow li .ic{width:18px;height:18px;color:var(--gold2)}
+.ck-flow li.done{color:var(--gold2)}.ck-flow li.now{color:#fff;font-weight:700}.ck-flow li.now i{background:var(--gold2);color:#1b1406;border-color:var(--gold2)}
+.ck-flow a{display:inline-flex;align-items:center;min-height:36px;color:var(--gold2);font-weight:700;text-decoration:none}
+.ck-pin{margin-bottom:12px}
 .ck-day{text-align:center;font-size:11.5px;color:var(--mute);margin:4px 0 12px}
-.ck-m{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 12px 6px;margin-bottom:12px}
-.ck-m.mine{border-color:rgba(205,176,122,.45)}
+.ck-m{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 12px 4px;margin-bottom:12px}
+.ck-m.mine{border-color:rgba(205,176,122,.5)}
 .ck-m.flash{animation:ckf 1.6s ease}
 @keyframes ckf{0%,40%{box-shadow:0 0 0 2px var(--gold2)}100%{box-shadow:0 0 0 0 transparent}}
-.ck-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ck-h{display:flex;align-items:center;gap:8px}
 .ck-av{width:30px;height:30px;border-radius:50%;background:#24344f;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-.ck-nick{font-weight:700;font-size:14px}
-.ck-time{margin-left:auto;font-size:12.5px;color:var(--gold2);font-weight:700;white-space:nowrap}
-.ck-time small{font-weight:400;color:var(--sub);margin-left:4px}
-.ck-body{margin:8px 0 4px;font-size:15.5px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.ck-nick{font-weight:700;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-nick small{color:var(--gold2);font-weight:500}
+.ck-time{margin-left:auto;font-size:13px;color:var(--gold2);font-weight:700;white-space:nowrap}
+.ck-time small{font-weight:400;color:var(--sub);margin-left:4px;font-size:12px}
 .ck-meta{display:flex;gap:6px;align-items:center;margin-top:6px}
-.ck-acts{display:flex;align-items:center;gap:2px;margin:2px -6px 0}
-.ck-acts button{height:44px;border:0;background:none;color:var(--sub);font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:5px;padding:0 10px;border-radius:10px}
-.ck-acts button .ic{width:18px;height:18px}
-.ck-acts .more{margin-left:auto;width:44px;justify-content:center;padding:0}
-.ck-rs{margin:4px 0 6px 14px;border-left:2px solid rgba(205,176,122,.35);padding-left:12px}
-.ck-r{padding:10px 0 2px;border-top:1px dashed var(--line)}
+.ck-to{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12.5px;color:var(--sub)}.ck-to .ic{width:14px;height:14px}
+.ck-body{margin:8px 0 2px;font-size:15.5px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.ck-acts{display:flex;align-items:center;justify-content:space-between;margin:0 -6px}
+.ck-acts .rp{height:44px;min-width:76px;border:0;background:none;color:var(--gold2);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px}
+.ck-acts .rp b{font-size:12px;background:rgba(205,176,122,.18);border-radius:999px;padding:0 7px;line-height:20px}
+.ck-acts .rp .ic{width:18px;height:18px}
+.ck-acts .more{width:44px;height:44px;border:0;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;border-radius:10px}
+.ck-acts .more .ic{width:22px;height:22px}
+.ck-acts button:active{background:rgba(255,255,255,.06)}
+.ck-rs{margin:2px 0 6px 10px;border-left:2px solid rgba(205,176,122,.35);padding-left:12px}
+.ck-r{padding:10px 0 0;border-top:1px dashed var(--line)}
 .ck-r:first-child{border-top:0}
 .ck-r .ck-body{font-size:15px}
 .ck-r .ck-av{width:26px;height:26px;font-size:12px}
-.ck-gone{font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:8px;padding:6px 0}
+.ck-gone{font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:8px;min-height:44px}
 .ck-gone .ic{width:16px;height:16px}
-.ck-gone button{margin-left:auto;border:0;background:none;color:var(--gold2);font-weight:700;font-size:13px;height:36px}
+.ck-gone button{margin-left:auto;border:0;background:none;color:var(--gold2);font-weight:700;font-size:13px;height:44px;padding:0 8px}
 .ck-empty{text-align:center;color:var(--mute);padding:40px 0;font-size:14px}
 
-/* 입력창 */
-.ck-comp{border-top:1px solid var(--line);background:var(--bg2);padding:8px 10px calc(env(safe-area-inset-bottom) + 10px)}
-.ck-rto{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);padding:2px 4px 8px}
-.ck-rto b{color:var(--gold2)}.ck-rto span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ck-rto button{border:0;background:none;color:var(--sub);width:36px;height:36px;display:flex;align-items:center;justify-content:center}
-.ck-tp{display:flex;gap:6px;padding:0 2px 8px;align-items:center;font-size:12.5px;color:var(--sub)}
-.ck-tp button{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px;font-weight:700;color:var(--sub)}
+/* 입력창: 화면 맨 아래 */
+.ck-comp{flex:none;border-top:1px solid var(--line);background:var(--bg2);padding:8px 10px calc(env(safe-area-inset-bottom) + 8px)}
+.ck-rto{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:0 0 8px 4px}
+.ck-rto>.ic{width:16px;height:16px;color:var(--gold2);flex:none}
+.ck-rto>span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.ck-rto .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck-rto b{color:var(--gold2)}.ck-rto em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:12px}
+.ck-rto button{flex:none;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px}
+.ck-rto button .ic{width:16px;height:16px}
+.ck-tp{display:flex;gap:6px;padding:0 0 8px;align-items:center;font-size:12.5px;color:var(--sub)}
+.ck-tp>span{flex:none;margin:0 2px}
+.ck-tp button{flex:1;height:40px;padding:0;border-radius:10px;border:1px solid var(--line);background:none;font-size:13.5px;font-weight:700;color:var(--sub)}
 .ck-tp button.on{background:var(--gold2);border-color:var(--gold2);color:#1b1406}
 .ck-in{display:flex;gap:8px;align-items:flex-end}
-.ck-in textarea{flex:1;resize:none;min-height:48px;max-height:120px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;padding:12px 16px;outline:none}
+.ck-in textarea{flex:1;min-width:0;resize:none;height:48px;min-height:48px;max-height:100px;border-radius:24px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;line-height:1.4;padding:12px 16px;outline:none;display:block}
 .ck-in textarea:focus{border-color:var(--gold)}
-.ck-send{width:52px;height:52px;border-radius:50%;border:0;background:var(--gold2);color:#1b1406;display:flex;align-items:center;justify-content:center;flex:none}
-.ck-send:disabled{opacity:.35}
-.ck-send .ic{width:22px;height:22px}
-.ck-hint{font-size:11.5px;color:var(--mute);padding:6px 6px 0}
+.ck-in textarea::placeholder{color:rgba(255,255,255,.5)}
+.ck-send{height:48px;min-width:76px;padding:0 14px;border-radius:24px;border:0;background:var(--gold2);color:#1b1406;display:flex;align-items:center;justify-content:center;gap:5px;flex:none;font-size:15px;font-weight:700}
+.ck-send:disabled{background:rgba(234,214,168,.28);color:rgba(27,20,6,.65)}
+.ck-send .ic{width:18px;height:18px}
+.ck-hint{font-size:11.5px;color:var(--mute);padding:6px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-hint b{color:var(--gold2)}
+/* 입력 중(키보드 열림): 필터·안내 줄을 접어 목록이 보일 자리를 확보 */
+#ck.typing .ck-chips,#ck.kb .ck-chips{display:none}
+#ck.typing .ck-hint,#ck.kb .ck-hint{display:none}
+#ck.kb .ck-ttl span{display:none}
+#ck.kb .ck-top{padding-top:4px;padding-bottom:4px}
 
 /* 아래에서 올라오는 창 */
 .ck-dim{position:fixed;inset:0;z-index:2100;background:rgba(3,8,16,.6);display:none;align-items:flex-end;justify-content:center}
 .ck-dim.on{display:flex}
-.ck-sheet{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:#111e34;border-radius:22px 22px 0 0;border-top:1px solid var(--line);padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);color:var(--ink)}
+.ck-sheet{width:100%;max-width:520px;max-height:88vh;max-height:88dvh;overflow-y:auto;background:#111e34;border-radius:22px 22px 0 0;border-top:1px solid var(--line);padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);color:var(--ink)}
 .ck-grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:0 auto 12px}
 .ck-sheet h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px}
 .ck-sheet p.d{margin:0 0 14px;color:var(--sub);font-size:14px;line-height:1.55}
 .ck-quote{border-left:3px solid var(--gold);background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;padding:10px 12px;font-size:14px;line-height:1.5;margin-bottom:14px}
 .ck-quote b{display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
-.ck-menu button{width:100%;min-height:56px;border:0;border-bottom:1px solid var(--line);background:none;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--ink);text-align:left;padding:0 4px}
+.ck-menu button{width:100%;min-height:60px;border:0;border-bottom:1px solid var(--line);background:none;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--ink);text-align:left;padding:0 4px}
 .ck-menu button .ic{width:22px;height:22px;color:var(--gold2)}
 .ck-menu button.warn,.ck-menu button.warn .ic{color:#ff9b8a}
 .ck-menu button small{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:2px}
@@ -752,10 +790,11 @@ html.ck-lock,html.ck-lock body{overflow:hidden}
 .ck-opt:has(input:checked){border-color:var(--gold);background:rgba(205,176,122,.1)}
 .ck-sheet textarea,.ck-sheet input[type=text]{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;padding:12px 14px;outline:none}
 .ck-sheet textarea{min-height:76px;resize:vertical}
-.ck-main{width:100%;height:56px;border-radius:999px;border:0;background:var(--gold2);color:#1b1406;font-size:16px;font-weight:700;margin-top:14px}
+.ck-main{width:100%;height:56px;border-radius:999px;border:0;background:var(--gold2);color:#1b1406;font-size:16px;font-weight:700;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px}
 .ck-main:disabled{opacity:.35}
 .ck-main.warn{background:#ff8a75;color:#2a0d07}
-.ck-sub{width:100%;height:52px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:15px;font-weight:700;margin-top:8px}
+.ck-sub{width:100%;height:52px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:15px;font-weight:700;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.ck-sub .ic,.ck-main .ic{width:18px;height:18px}
 .ck-rules{list-style:none;margin:0 0 14px;padding:0}
 .ck-rules li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
 .ck-rules li .ic{width:20px;height:20px;color:var(--gold2);flex:none;margin-top:1px}
@@ -771,13 +810,15 @@ html.ck-lock,html.ck-lock body{overflow:hidden}
 .ck-steps div{display:flex;gap:10px;padding:10px 0;font-size:14px;border-bottom:1px solid var(--line)}
 .ck-steps div:last-child{border:0}
 .ck-steps i{font-style:normal;width:22px;height:22px;border-radius:50%;background:rgba(205,176,122,.2);color:var(--gold2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-.ck-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:2300;background:#f4f1ea;color:#111;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none}
+.ck-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 70px);transform:translateX(-50%) translateY(-10px);opacity:0;transition:.25s;z-index:2300;background:#f4f1ea;color:#111;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+html.ck-lock .ck-toast{top:calc(env(safe-area-inset-top) + 134px)} /* 채팅 중엔 주제 버튼 아래에 */
 .ck-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-@media (min-width:768px){#ck{left:50%;width:520px;transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line)}}
-html.ck-lock .draft-pill{display:none!important}
+@media (max-width:340px){.ck-chips button small{display:none}}
+@media (min-width:768px){#ck{left:50%;right:auto;width:520px;transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.brand i{white-space:nowrap}
 </style>
 <!-- Lucide icons (ISC License) -->
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-message-circle" viewBox="0 0 24 24"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><svg class="lucide lucide-messages-square" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><svg class="lucide lucide-reply" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polyline points="9 17 4 12 9 7"/> <path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><svg class="lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="1"/> <circle cx="19" cy="12" r="1"/> <circle cx="5" cy="12" r="1"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><svg class="lucide lucide-flag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/> <line x1="4" x2="4" y1="22" y2="15"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><svg class="lucide lucide-ban" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <path d="m4.9 4.9 14.2 14.2"/></symbol><symbol id="i-user-x" viewBox="0 0 24 24"><svg class="lucide lucide-user-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <circle cx="9" cy="7" r="4"/> <line x1="17" x2="22" y1="8" y2="13"/> <line x1="22" x2="17" y1="8" y2="13"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><svg class="lucide lucide-eye-off" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/> <path d="m2 2 20 20"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><svg class="lucide lucide-send" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/> <path d="m21.854 2.147-10.94 10.939"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><svg class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></symbol><symbol id="i-shield-alert" viewBox="0 0 24 24"><svg class="lucide lucide-shield-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="M12 8v4"/> <path d="M12 16h.01"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <circle cx="9" cy="7" r="4"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-message-circle-question" viewBox="0 0 24 24"><svg class="lucide lucide-message-circle-question" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <path d="M12 17h.01"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 6h18"/> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/> <line x1="10" x2="10" y1="11" y2="17"/> <line x1="14" x2="14" y1="11" y2="17"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><svg class="lucide lucide-lock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><svg class="lucide lucide-user" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/> <circle cx="12" cy="7" r="4"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <path d="m9 12 2 2 4-4"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><svg class="lucide lucide-undo-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 14 4 9l5-5"/> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-clock-3" viewBox="0 0 24 24"><svg class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <polyline points="12 6 12 12 16.5 12"/></symbol><symbol id="i-list-filter" viewBox="0 0 24 24"><svg class="lucide lucide-list-filter" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 6h18"/> <path d="M7 12h10"/> <path d="M10 18h4"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-message-circle" viewBox="0 0 24 24"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><svg class="lucide lucide-messages-square" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><svg class="lucide lucide-reply" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polyline points="9 17 4 12 9 7"/> <path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><svg class="lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="1"/> <circle cx="19" cy="12" r="1"/> <circle cx="5" cy="12" r="1"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><svg class="lucide lucide-flag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/> <line x1="4" x2="4" y1="22" y2="15"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><svg class="lucide lucide-ban" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <path d="m4.9 4.9 14.2 14.2"/></symbol><symbol id="i-user-x" viewBox="0 0 24 24"><svg class="lucide lucide-user-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <circle cx="9" cy="7" r="4"/> <line x1="17" x2="22" y1="8" y2="13"/> <line x1="22" x2="17" y1="8" y2="13"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><svg class="lucide lucide-eye-off" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/> <path d="m2 2 20 20"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><svg class="lucide lucide-send" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/> <path d="m21.854 2.147-10.94 10.939"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><svg class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></symbol><symbol id="i-shield-alert" viewBox="0 0 24 24"><svg class="lucide lucide-shield-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="M12 8v4"/> <path d="M12 16h.01"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <circle cx="9" cy="7" r="4"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-message-circle-question" viewBox="0 0 24 24"><svg class="lucide lucide-message-circle-question" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <path d="M12 17h.01"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 6h18"/> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/> <line x1="10" x2="10" y1="11" y2="17"/> <line x1="14" x2="14" y1="11" y2="17"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><svg class="lucide lucide-lock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><svg class="lucide lucide-user" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/> <circle cx="12" cy="7" r="4"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <path d="m9 12 2 2 4-4"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><svg class="lucide lucide-undo-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 14 4 9l5-5"/> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-clock-3" viewBox="0 0 24 24"><svg class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <polyline points="12 6 12 12 16.5 12"/></symbol><symbol id="i-list-filter" viewBox="0 0 24 24"><svg class="lucide lucide-list-filter" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 6h18"/> <path d="M7 12h10"/> <path d="M10 18h4"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><svg class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14"/> <path d="m19 12-7 7-7-7"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><svg class="lucide lucide-triangle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/> <path d="M12 9v4"/> <path d="M12 17h.01"/></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/> <path d="M3 3v5h5"/></symbol></svg>
 <script>
 /* 현장 채팅 시안 — 샘플 데이터 저장소 (이 기기 localStorage에만 저장. 서버·운영 시트로 보내지 않음) */
 const CK = (() => {
@@ -818,107 +859,136 @@ const CK = (() => {
   return { KEY, TOPICS, REASONS, load, save, reset, hm, ago, isRestricted, esc };
 })();
 
-/* ===== 현장 채팅 시안 — 방문객 화면 (A안 위에 얹음) =====
-   샘플 메시지로 눌러보는 시안. 서버·운영 시트로 아무것도 보내지 않는다(store.js 참고). */
+/* ===== 현장 채팅 시안 2차 — 방문객 화면 (A안 위에 얹음) =====
+   샘플 메시지로 눌러보는 시안. 서버·운영 시트로 아무것도 보내지 않는다(store.js 참고).
+   2차: 홈 바로가기 정리, 시안 목록 표시 위치, 주제 필터 한 줄, 답글/⋯ 분리, 입력창 하단 고정·키보드 대응, 새 메시지 버튼 */
 (() => {
   const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const E = CK.esc, q = s => document.querySelector(s);
-  let S = CK.load(), topic = '전체', replyTo = null, newTopic = null, peek = new Set(), sheetOpen = false, skipPop = false;
+  let S = CK.load(), topic = '전체', reply = null, newTopic = null, peek = new Set(), sheetOpen = false, skipPop = false, unread = 0, flowHidden = false;
   const STEPS = ['질문 작성', '답글 확인', '신고·차단', '운영자 처리'];
-  const setStep = n => { if (n > S.step) { S.step = n; CK.save(S); } renderFlow(); };
+  const setStep = n => { if (n > S.step) { S.step = n; CK.save(S); } if (root.classList.contains('on')) renderFlow(); };
+  const people = () => new Set(S.msgs.map(m => m.uid)).size;
+  const visibleRoots = () => S.msgs.filter(m => !m.replyTo && !m.hidden && !CK.isRestricted(S, m.uid) && !S.blocked.includes(m.uid));
+  const noticeText = () => (typeof CFG === 'object' && CFG && CFG['공지']) ? CFG['공지'] : S.notice.text;
+  const noticeHTML = cls => `<div class="ck-notice ${cls || ''}">${ic('shield-check')}<div><b>리조트 운영 공지</b><p>${E(noticeText())}</p></div></div>`;
 
-  /* ---------- 홈: 운영 공지 + 방문객 채팅 바로가기 ---------- */
-  function noticeHTML() {
-    const t = (typeof CFG === 'object' && CFG && CFG['공지']) ? CFG['공지'] : S.notice.text;
-    return `<div class="ck-notice">${ic('shield-check')}<div><b>리조트 운영 공지</b><p>${E(t)}</p><small>운영자가 올린 안내예요 · 방문객 메시지와 따로 표시돼요</small></div></div>`;
-  }
-  function visibleRoots() { return S.msgs.filter(m => !m.replyTo && !m.hidden && !CK.isRestricted(S, m.uid) && !S.blocked.includes(m.uid)); }
+  /* ---------- 시안 목록 링크: 떠 있는 표시 대신 맨 위 한 줄 ---------- */
+  const bar = document.createElement('a'); bar.className = 'ck-draftbar'; bar.href = '../';
+  bar.innerHTML = `${ic('chevron-left')}시안 목록<span>현장 채팅 시안 · 운영 서비스와 분리됨</span>`;
+  document.body.prepend(bar);
+
+  /* ---------- 홈: 「지금 현장」 한 묶음 (운영 공지 → 현장 채팅 → 주차·셔틀·곤도라·현장 제보) ---------- */
   function renderHome() {
     let sec = q('#ckHome');
     if (!sec) {
-      const svc = q('#svc'); if (!svc) return;
+      const grid = q('#grid'); if (!grid) return;
       sec = document.createElement('div'); sec.className = 'sec ck-sec'; sec.id = 'ckHome';
-      svc.closest('.sec').before(sec);
+      grid.closest('.sec').before(sec);
     }
-    const last = visibleRoots().slice(-2).reverse();
-    const people = new Set(S.msgs.map(m => m.uid)).size;
-    sec.innerHTML = `<div class="sh"><h2>현장 채팅</h2><small>Live chat</small></div>${noticeHTML()}
-      <div class="ck-feed"><div class="lab">${ic('messages-square')}방문객끼리 묻고 답하는 공개방 · <b style="color:var(--gold2)">방문객 제보</b></div>
-      ${last.map(m => `<div class="ck-mini"><div class="t"><i>${E(m.topic)}</i>${E(m.text)}</div><time>${CK.hm(m.ts)}</time></div>`).join('')}</div>
-      <button class="ck-open" data-ck="open">${ic('message-circle')}현장 채팅 열기 <span>· 방문객 ${people}명 참여</span></button>`;
+    const last = visibleRoots().slice(-1)[0];
+    sec.innerHTML = `<div class="sh"><h2>지금 현장</h2><small>Live</small></div>${noticeHTML('home')}
+      <button class="ck-card" data-ck="open"><span class="cc-ic">${ic('message-circle')}</span>
+        <span class="cc-t"><b>현장 채팅 <i class="ck-live">방문객 ${people()}명</i></b>
+        ${last ? `<span><em class="ck-tag v sm">방문객 제보</em>${E(last.text)}</span><small>${E(last.topic)} · ${CK.hm(last.ts)} (${CK.ago(last.ts)})</small>` : '<span>주차·곤도라·셔틀 지금 상황을 물어보세요</span>'}</span>
+        ${ic('chevron-right')}</button>
+      <div class="ck-quick">
+        <button data-q="주차장">${ic('square-parking')}<span>주차</span></button>
+        <button data-q="bus">${ic('bus')}<span>셔틀</span></button>
+        <button data-q="곤도라·스키">${ic('cable-car')}<span>곤도라</span></button>
+        <button data-q="report">${ic('megaphone')}<span>현장 제보</span></button></div>`;
   }
-  if (typeof renderSvc === 'function') {
-    const _rs = renderSvc;
-    window.renderSvc = function () { _rs(); const el = q('#svc'); if (el && !el.querySelector('[data-ck]')) el.insertAdjacentHTML('afterbegin', `<button class="srow" data-ck="open"><span class="si">${ic('message-circle')}</span><div><b>현장 채팅</b><span>주차·곤도라·셔틀 지금 상황 묻고 답하기</span></div>${ic('chevron-right')}</button>`); };
-    renderSvc = window.renderSvc;
-  }
+  // 편의 서비스의 중복 「현장 채팅」 줄은 넣지 않는다(홈 카드 + 하단 탭으로 충분)
+  // 하단 탭: 「찾기」(홈 검색창으로 이동만 함) 자리를 「채팅」으로
+  const findTab = q('#tabs [data-find]');
+  if (findTab) { findTab.removeAttribute('data-find'); findTab.dataset.ck = 'open'; findTab.setAttribute('aria-label', '현장 채팅'); findTab.innerHTML = `${ic('message-circle')}<span>채팅</span>`; }
 
   /* ---------- 채팅 화면 ---------- */
   const root = document.createElement('div'); root.id = 'ck'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', '현장 채팅');
-  root.innerHTML = `<div class="ck-top"><button class="ck-ib" data-ck="close" aria-label="뒤로">${ic('chevron-left')}</button>
+  root.innerHTML = `<div class="ck-top"><button class="ck-ib" data-ck="close" aria-label="뒤로 가기">${ic('chevron-left')}</button>
       <div class="ck-ttl"><b>현장 채팅</b><span id="ckSub"></span></div>
-      <button class="ck-ib" data-ck="rules" aria-label="이용 규칙">${ic('info')}</button></div>
-    <div class="ck-flow" id="ckFlow"></div>
-    <div class="ck-chips" id="ckChips"></div>
-    <div class="ck-list" id="ckList"></div>
+      <button class="ck-ib" data-ck="rules" aria-label="이용 규칙·차단 목록">${ic('info')}</button></div>
+    <div class="ck-chips" id="ckChips" role="tablist" aria-label="주제"></div>
+    <div class="ck-body-wrap"><div class="ck-list" id="ckList"></div>
+      <button class="ck-new" id="ckNew" data-ck="latest" hidden>${ic('arrow-down')}<span>새 메시지</span></button></div>
     <div class="ck-comp" id="ckComp"></div>`;
   const dim = document.createElement('div'); dim.className = 'ck-dim'; dim.innerHTML = '<div class="ck-sheet" role="dialog"></div>';
   const toast = document.createElement('div'); toast.className = 'ck-toast';
   document.body.append(root, dim, toast);
-  const sheet = dim.firstElementChild;
+  const sheet = dim.firstElementChild, list = q('#ckList');
 
   function renderFlow() {
-    q('#ckFlow').innerHTML = `<em>시안 흐름</em>` + STEPS.map((t, i) => `<span class="${i + 1 < S.step ? 'done' : i + 1 === S.step ? 'now' : ''}">${i + 1}. ${t}</span>`).join('')
-      + `<a href="../admin/">운영자 화면 ›</a>`;
+    const el = q('#ckFlow'); if (!el) return;
+    el.innerHTML = `<div class="fh"><b>시안 눌러보기 순서</b><button data-ck="flowx" aria-label="순서 안내 닫기">${ic('x')}</button></div>
+      <ol>${STEPS.map((t, i) => `<li class="${i + 1 < S.step ? 'done' : i + 1 === S.step ? 'now' : ''}">${i + 1 < S.step ? ic('check') : `<i>${i + 1}</i>`}${t}</li>`).join('')}</ol>
+      <a href="../admin/">운영자 화면 열기 ›</a>`;
   }
   function renderChips() {
     const roots = S.msgs.filter(m => !m.replyTo);
-    q('#ckChips').innerHTML = ['전체', ...CK.TOPICS].map(t => `<button class="${t === topic ? 'on' : ''}" data-topic="${t}">${t}<small>${t === '전체' ? roots.length : roots.filter(m => m.topic === t).length}</small></button>`).join('');
+    q('#ckChips').innerHTML = ['전체', ...CK.TOPICS].map(t => `<button role="tab" aria-selected="${t === topic}" class="${t === topic ? 'on' : ''}" data-topic="${t}">${t === topic ? ic('check') : ''}${t}<small>${t === '전체' ? roots.length : roots.filter(m => m.topic === t).length}</small></button>`).join('');
   }
-  function msgHTML(m, isReply) {
-    const restricted = CK.isRestricted(S, m.uid), blocked = S.blocked.includes(m.uid) && !peek.has(m.uid);
-    if (m.hidden) return gone(m, 'eye-off', '운영자가 숨긴 메시지예요', isReply);
-    if (restricted) return gone(m, 'ban', '이용이 제한된 사용자의 메시지예요', isReply);
-    if (blocked) return gone(m, 'user-x', '차단한 사용자의 메시지예요', isReply, `<button data-peek="${m.uid}">보기</button>`);
-    const mine = m.uid === 'me', replies = S.msgs.filter(r => r.replyTo === m.id).length;
-    return `<div class="${isReply ? 'ck-r' : ''}" id="ck-${m.id}">
-      <div class="ck-h"><span class="ck-av">${E(m.nick.slice(0, 1))}</span><span class="ck-nick">${E(m.nick)}${mine ? ' <small style="color:var(--gold2)">(나)</small>' : ''}</span>
+  function msgHTML(m, root_) {
+    const isReply = !!m.replyTo, restricted = CK.isRestricted(S, m.uid), blocked = S.blocked.includes(m.uid) && !peek.has(m.uid);
+    const cls = isReply ? 'ck-r' : '';
+    if (m.hidden) return `<div class="${cls}" id="ck-${m.id}"><div class="ck-gone">${ic('eye-off')}운영자가 숨긴 메시지예요</div></div>`;
+    if (restricted) return `<div class="${cls}" id="ck-${m.id}"><div class="ck-gone">${ic('ban')}이용이 제한된 사용자의 메시지예요</div></div>`;
+    if (blocked) return `<div class="${cls}" id="ck-${m.id}"><div class="ck-gone">${ic('user-x')}차단한 사용자의 메시지예요<button data-peek="${m.uid}">보기</button></div></div>`;
+    const mine = m.uid === 'me', n = isReply ? 0 : S.msgs.filter(r => r.replyTo === m.id).length;
+    return `<div class="${cls}" id="ck-${m.id}">
+      <div class="ck-h"><span class="ck-av">${E(m.nick.slice(0, 1))}</span><span class="ck-nick">${E(m.nick)}${mine ? '<small> (나)</small>' : ''}</span>
         <span class="ck-time" title="작성 시각">${CK.hm(m.ts)}<small>${CK.ago(m.ts)}</small></span></div>
       <div class="ck-meta"><span class="ck-tag v">${ic('users')}방문객 제보</span>${isReply ? '' : `<span class="ck-tag tp" data-t="${E(m.topic)}">${E(m.topic)}</span>`}</div>
+      ${m.to ? `<div class="ck-to">${ic('reply')}${E(m.to)} 님에게</div>` : ''}
       <div class="ck-body">${E(m.text)}</div>
-      <div class="ck-acts">${isReply ? '' : `<button data-reply="${m.id}">${ic('reply')}답글${replies ? ' ' + replies : ''}</button>`}
-        <button class="more" data-menu="${m.id}" aria-label="메시지 메뉴">${ic('ellipsis')}</button></div></div>`;
+      <div class="ck-acts"><button class="rp" data-reply="${m.id}" data-root="${root_.id}">${ic('reply')}답글${n ? `<b>${n}</b>` : ''}</button>
+        <button class="more" data-menu="${m.id}" aria-label="${E(m.nick)} 메시지 메뉴 (신고·차단)">${ic('ellipsis')}</button></div></div>`;
   }
-  function gone(m, i, t, isReply, extra = '') { return `<div class="${isReply ? 'ck-r' : ''}" id="ck-${m.id}"><div class="ck-gone">${ic(i)}${t}${extra}</div></div>`; }
-  function renderList(scroll) {
-    const list = q('#ckList');
+  const nearBottom = () => list.scrollHeight - list.scrollTop - list.clientHeight < 90;
+  function toBottom() { list.scrollTop = list.scrollHeight; unread = 0; syncNew(); }
+  function syncNew() { const b = q('#ckNew'); b.hidden = !unread; b.querySelector('span').textContent = unread > 1 ? `새 메시지 ${unread}개` : '새 메시지'; }
+  function renderList(mode) { // mode: 'bottom' 맨 아래로 | 'keep' 보던 위치 유지
+    const atBottom = nearBottom(), y = list.scrollTop;
     const roots = S.msgs.filter(m => !m.replyTo && (topic === '전체' || m.topic === topic)).sort((a, b) => a.ts - b.ts);
-    list.innerHTML = `<div class="ck-pin">${noticeHTML()}</div><div class="ck-day">오늘 · 메시지는 24시간 뒤 자동으로 지워져요</div>`
+    list.innerHTML = (flowHidden ? '' : '<div class="ck-flow" id="ckFlow"></div>') + `<div class="ck-pin">${noticeHTML()}</div><div class="ck-day">오늘 · 메시지는 24시간 뒤 자동으로 지워져요</div>`
       + (roots.length ? roots.map(m => {
         const rs = S.msgs.filter(r => r.replyTo === m.id).sort((a, b) => a.ts - b.ts);
-        return `<div class="ck-m ${m.uid === 'me' ? 'mine' : ''}">${msgHTML(m, false)}${rs.length ? `<div class="ck-rs">${rs.map(r => msgHTML(r, true)).join('')}</div>` : ''}</div>`;
-      }).join('') : `<div class="ck-empty">아직 「${topic}」 이야기가 없어요.<br>첫 질문을 남겨 보세요.</div>`);
-    q('#ckSub').textContent = `공개방 · 방문객 ${new Set(S.msgs.map(m => m.uid)).size}명 · 누구나 볼 수 있어요`;
-    if (scroll) list.scrollTop = list.scrollHeight;
+        return `<div class="ck-m ${m.uid === 'me' ? 'mine' : ''}">${msgHTML(m, m)}${rs.length ? `<div class="ck-rs">${rs.map(r => msgHTML(r, m)).join('')}</div>` : ''}</div>`;
+      }).join('') : `<div class="ck-empty">아직 「${topic}」 이야기가 없어요.<br>아래 입력창에 첫 질문을 남겨 보세요.</div>`);
+    renderFlow();
+    q('#ckSub').textContent = `공개방 · 방문객 ${people()}명 · 누구나 볼 수 있어요`;
+    if (mode === 'bottom' || (mode !== 'keep' && atBottom)) toBottom(); else list.scrollTop = y;
   }
   function renderComp() {
-    const r = replyTo && S.msgs.find(m => m.id === replyTo);
-    q('#ckComp').innerHTML = (r ? `<div class="ck-rto">${ic('reply')}<span><b>${E(r.nick)}</b> 님에게 답글 · ${E(r.text)}</span><button data-ck="noreply" aria-label="답글 취소">${ic('x')}</button></div>`
-      : `<div class="ck-tp">주제 ${CK.TOPICS.map(t => `<button class="${t === newTopic ? 'on' : ''}" data-nt="${t}">${t}</button>`).join('')}</div>`)
-      + `<div class="ck-in"><textarea id="ckText" rows="1" maxlength="200" placeholder="${r ? '답글을 남겨 주세요' : '예: 설천 주차장에 지금 자리가 있나요?'}"></textarea>
-         <button class="ck-send" data-ck="send" aria-label="보내기" disabled>${ic('send')}</button></div>
-         <div class="ck-hint">${S.me.agreed ? `<b style="color:var(--gold2)">${E(S.me.nick)}</b>(으)로 공개돼요 · 전화번호 같은 개인정보는 쓰지 마세요` : '처음 글을 쓰면 공개 범위와 이용 규칙을 먼저 안내해 드려요'}</div>`;
+    const r = reply && S.msgs.find(m => m.id === reply.id);
+    if (!reply && !newTopic && topic !== '전체') newTopic = topic;
+    q('#ckComp').innerHTML = (r ? `<div class="ck-rto">${ic('reply')}<span><span class="who"><b>${E(r.nick)}</b> 님에게 답글 중</span><em>${E(r.text)}</em></span><button data-ck="noreply" aria-label="답글 취소">${ic('x')}<span>취소</span></button></div>`
+      : `<div class="ck-tp" role="radiogroup" aria-label="질문 주제"><span>주제</span>${CK.TOPICS.map(t => `<button role="radio" aria-checked="${t === newTopic}" class="${t === newTopic ? 'on' : ''}" data-nt="${t}">${t}</button>`).join('')}</div>`)
+      + `<div class="ck-in"><textarea id="ckText" rows="1" maxlength="200" enterkeyhint="send" aria-label="메시지 입력" placeholder="${r ? '답글 쓰기' : '현장 상황을 물어보세요'}"></textarea>
+         <button class="ck-send" data-ck="send" disabled>${ic('send')}<span>전송</span></button></div>
+         <div class="ck-hint" id="ckHint">${S.me.agreed ? `<b>${E(S.me.nick)}</b>(으)로 공개돼요 · 전화번호 등 개인정보는 쓰지 마세요` : '처음 글을 쓰면 공개 범위와 이용 규칙을 먼저 안내해요'}</div>`;
     syncSend();
   }
-  function syncSend() { const t = q('#ckText'), b = q('.ck-send'); if (t && b) b.disabled = !t.value.trim() || (!replyTo && !newTopic); }
-  function renderAll(scroll) { renderFlow(); renderChips(); renderList(scroll); renderComp(); }
+  function syncSend() { const t = q('#ckText'), b = q('.ck-send'); if (!t || !b) return; b.disabled = !t.value.trim() || (!reply && !newTopic); const h = q('#ckHint'); if (h && t.value.trim() && !reply && !newTopic) h.innerHTML = '<b style="color:#ffb4a5">주제를 먼저 골라 주세요</b>'; }
+  function renderAll(mode) { renderChips(); renderList(mode); renderComp(); }
+
+  /* 키보드: 화면에 실제로 보이는 높이(visualViewport)에 맞춰 채팅 화면 크기를 조정 → 입력창·전송·최신 글이 키보드에 가리지 않음 */
+  const vv = window.visualViewport;
+  function fit() {
+    if (!root.classList.contains('on')) return;
+    const keep = nearBottom();
+    if (vv) { root.style.height = vv.height + 'px'; root.style.top = vv.offsetTop + 'px'; }
+    root.classList.toggle('kb', !!vv && vv.height < innerHeight * 0.75 || document.activeElement?.id === 'ckText' && (vv ? vv.height : innerHeight) < 560);
+    if (keep) list.scrollTop = list.scrollHeight;
+  }
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+  addEventListener('resize', fit);
 
   function openChat(push = true) {
     S = CK.load(); root.classList.add('on'); document.documentElement.classList.add('ck-lock');
     if (push) history.pushState({ ck: 1 }, '', '#chat');
-    renderAll(true);
+    unread = 0; renderAll('bottom'); syncNew(); fit(); demo();
   }
-  function closeChat() { root.classList.remove('on'); document.documentElement.classList.remove('ck-lock'); renderHome(); }
+  function closeChat() { root.classList.remove('on', 'kb'); document.documentElement.classList.remove('ck-lock'); clearTimeout(demo.t); renderHome(); }
 
   /* ---------- 아래 창 ---------- */
   function openSheet(html, push = true) { sheet.innerHTML = '<div class="ck-grab"></div>' + html; dim.classList.add('on'); if (push && !sheetOpen) history.pushState({ ck: 2 }, ''); sheetOpen = true; sheet.scrollTop = 0; }
@@ -941,16 +1011,15 @@ const CK = (() => {
         <li>${ic('siren')}<div>다치거나 위급하면 채팅 말고 <b>119·패트롤</b>에 바로 연락하세요.</div></li></ul>
       <div class="ck-h4">내 닉네임</div><input type="text" id="ckNick" maxlength="12" value="${E(nick)}" aria-label="닉네임">
       <label class="ck-agree"><input type="checkbox" id="ckAgree">위 내용을 확인했고 동의해요</label>
-      <button class="ck-main" data-ck="agree" disabled>동의하고 글쓰기</button><button class="ck-sub" data-ck="sheetx">나중에 할게요</button>`;
+      <button class="ck-main" data-ck="agree" disabled>동의하고 글 올리기</button><button class="ck-sub" data-ck="sheetx">나중에 할게요</button>`;
   }
   function menuHTML(id) {
     const m = S.msgs.find(x => x.id === id); if (!m) return '';
     const quote = `<div class="ck-quote"><b>${E(m.nick)} · ${CK.hm(m.ts)}</b>${E(m.text)}</div>`;
     if (m.uid === 'me') return `<h3>내 메시지</h3>${quote}<div class="ck-menu"><button class="warn" data-del="${id}">${ic('trash-2')}<div>메시지 삭제</div></button></div><button class="ck-sub" data-ck="sheetx">닫기</button>`;
-    return `<h3>메시지 메뉴</h3>${quote}<div class="ck-menu">
-      ${m.replyTo ? '' : `<button data-reply="${id}">${ic('reply')}<div>답글 달기</div></button>`}
-      <button class="warn" data-rep="message:${id}">${ic('flag')}<div>메시지 신고<small>이 메시지만 운영자에게 알려요</small></div></button>
-      <button class="warn" data-rep="user:${id}">${ic('shield-alert')}<div>사용자 신고<small>${E(m.nick)} 님의 활동 전체를 알려요</small></div></button>
+    return `<h3>신고·차단</h3>${quote}<div class="ck-menu">
+      <button class="warn" data-ckrep="message:${id}">${ic('flag')}<div>메시지 신고<small>이 메시지만 운영자에게 알려요</small></div></button>
+      <button class="warn" data-ckrep="user:${id}">${ic('shield-alert')}<div>사용자 신고<small>${E(m.nick)} 님의 활동 전체를 알려요</small></div></button>
       <button class="warn" data-block="${m.uid}">${ic('user-x')}<div>사용자 차단<small>내 화면에서 이 사람 메시지를 숨겨요</small></div></button></div>
       <button class="ck-sub" data-ck="sheetx">닫기</button>`;
   }
@@ -966,73 +1035,83 @@ const CK = (() => {
     const u = S.msgs.find(m => m.uid === uid), blocked = S.blocked.includes(uid);
     return `<div class="ck-done"><div class="big">${ic('circle-check')}</div><h3>신고가 접수됐어요</h3><p class="d">알려 주셔서 고마워요. 신고한 사실은 상대에게 알려지지 않아요.</p>
       <div class="ck-steps"><div><i>1</i>운영자가 메시지와 신고 사유를 확인해요</div><div><i>2</i>규칙 위반이면 메시지를 숨기거나 이용을 제한해요</div><div><i>3</i>처리 결과는 채팅 화면에 바로 반영돼요</div></div></div>
-      ${blocked || !u ? '' : `<button class="ck-main" data-block="${uid}">${ic('user-x')} ${E(u.nick)} 님도 차단하기</button>`}
-      <button class="ck-sub" data-ck="sheetx">확인</button>`;
+      <button class="ck-main" data-ck="sheetx">확인</button>
+      ${blocked || !u ? '' : `<button class="ck-sub" data-block="${uid}">${ic('user-x')} ${E(u.nick)} 님도 차단하기</button>`}`;
   }
   function blockHTML(uid) {
     const u = S.msgs.find(m => m.uid === uid);
-    return `<h3>${E(u ? u.nick : '이 사용자')} 님을 차단할까요?</h3><p class="d">차단하면 이 사람의 메시지와 답글이 <b>내 화면에서만</b> 숨겨져요. 상대에게는 알리지 않아요. 이용 규칙 화면에서 언제든 풀 수 있어요.</p>
+    return `<h3>${E(u ? u.nick : '이 사용자')} 님을 차단할까요?</h3><p class="d">차단하면 이 사람의 메시지와 답글이 <b>내 화면에서만</b> 숨겨져요. 상대에게는 알리지 않아요. 오른쪽 위 ⓘ에서 언제든 풀 수 있어요.</p>
       <button class="ck-main warn" data-doblock="${uid}">차단하기</button><button class="ck-sub" data-ck="sheetx">취소</button>`;
   }
   function rulesHTML() {
-    const bl = [...new Set(S.blocked)].map(uid => { const u = S.msgs.find(m => m.uid === uid); return `<label class="ck-opt" style="justify-content:space-between"><span>${E(u ? u.nick : uid)}</span><button class="ck-sub" style="width:auto;margin:0;height:40px;padding:0 14px" data-unblock="${uid}">차단 풀기</button></label>`; }).join('');
-    return consentHTML().replace(/<div class="ck-h4">내 닉네임[\s\S]*$/, '')
+    const bl = [...new Set(S.blocked)].map(uid => { const u = S.msgs.find(m => m.uid === uid); return `<div class="ck-opt" style="justify-content:space-between"><span>${E(u ? u.nick : uid)}</span><button class="ck-sub" style="width:auto;margin:0;height:44px;padding:0 16px" data-unblock="${uid}">차단 풀기</button></div>`; }).join('');
+    return consentHTML().replace(/<div class="ck-h4">내 닉네임[\s\S]*$/, '').replace('<h3>처음 글을 쓰기 전에</h3>', '<h3>이용 규칙</h3>')
       + `<div class="ck-h4">차단한 사용자</div>${bl || '<p class="d">없어요</p>'}
-      <button class="ck-sub" data-ck="reset">샘플 대화 처음 상태로 되돌리기</button><button class="ck-main" data-ck="sheetx">닫기</button>`;
+      <button class="ck-main" data-ck="sheetx">닫기</button><button class="ck-sub" data-ck="reset">샘플 대화 처음 상태로 되돌리기</button>`;
   }
 
+  /* ---------- 새 글 도착 (샘플) : 보던 위치는 그대로, 아래에 「새 메시지」 버튼 ---------- */
+  function arrive(msg) {
+    S = CK.load(); S.msgs.push(msg); CK.save(S);
+    if (!root.classList.contains('on')) { renderHome(); return; }
+    const was = nearBottom(); renderChips(); renderList('keep');
+    if (was) toBottom(); else { unread++; syncNew(); }
+  }
+  const DEMO = [['u8', '오후보더', '곤도라', '설천봉 정상 바람 많이 불어요. 넥워머 챙기세요!'], ['u2', '아침형스키어', '주차', '방금 설천 P2 한 자리 났어요.'], ['u9', '가족여행중', '기타', '어린이 스키학교 접수는 어디서 하나요?']];
+  function demo() { clearTimeout(demo.t); demo.t = setTimeout(function next() { if (!root.classList.contains('on')) return; if ((S.demoI || 0) >= DEMO.length) return; const d = DEMO[(S.demoI = (S.demoI || 0))]; S.demoI++; CK.save(S); arrive({ id: 'd' + Date.now(), uid: d[0], nick: d[1], topic: d[2], text: d[3], ts: Date.now(), replyTo: null, hidden: false }); demo.t = setTimeout(next, 25000); }, 20000); }
+
   /* ---------- 동작 ---------- */
-  const AUTO = { 주차: ['아침형스키어', '방금 지나왔는데 입구 쪽 몇 자리 비어 있어요. 빨리 오세요!'], 곤도라: ['곤도라대기중', '지금은 대기 15분 정도로 줄었어요.'], 셔틀: ['무주토박이', '정류장에 시간표 붙어 있어요. 다음 차는 20분 뒤예요.'], 기타: ['무주토박이', '저도 방금 봤어요. 참고할게요!'] };
+  const AUTO = { 주차: ['아침형스키어', '방금 지나왔는데 입구 쪽 몇 자리 비어 있어요. 빨리 오세요!', 'u2'], 곤도라: ['곤도라대기중', '지금은 대기 15분 정도로 줄었어요.', 'u4'], 셔틀: ['무주토박이', '정류장에 시간표 붙어 있어요. 다음 차는 20분 뒤예요.', 'u3'], 기타: ['무주토박이', '저도 방금 봤어요. 참고할게요!', 'u3'] };
   function send() {
     const t = q('#ckText').value.trim(); if (!t) return;
-    if (!S.me.agreed) { openSheet(consentHTML()); return; }
-    const parent = replyTo && S.msgs.find(m => m.id === replyTo);
-    const m = { id: 'x' + Date.now(), uid: 'me', nick: S.me.nick, topic: parent ? parent.topic : newTopic, text: t, ts: Date.now(), replyTo: parent ? parent.id : null, hidden: false };
+    if (!S.me.agreed) { q('#ckText').blur(); openSheet(consentHTML()); return; }
+    const r = reply && S.msgs.find(m => m.id === reply.id), rootId = reply && reply.root;
+    const m = { id: 'x' + Date.now(), uid: 'me', nick: S.me.nick, topic: r ? (S.msgs.find(x => x.id === rootId) || r).topic : newTopic, text: t, ts: Date.now(), replyTo: r ? rootId : null, to: r && r.replyTo ? r.nick : null, hidden: false };
     S.msgs.push(m); CK.save(S);
-    const wasQuestion = !parent; replyTo = null;
+    const wasQuestion = !r; reply = null;
     if (topic !== '전체' && topic !== m.topic) topic = '전체';
-    renderAll(true); flash(parent ? parent.id : m.id);
+    renderChips(); renderComp(); renderList('bottom'); flash(r ? rootId : m.id);
+    if (r) { const mineEl = q('#ck-' + m.id); if (mineEl) mineEl.scrollIntoView({ block: 'center' }); } // 답글은 내가 쓴 자리로 이동
     if (wasQuestion) {
       setStep(2); say('질문을 올렸어요 · 답글을 기다리는 중');
-      setTimeout(() => {
-        S = CK.load(); const [nick, text] = AUTO[m.topic] || AUTO['기타'];
-        S.msgs.push({ id: 'y' + Date.now(), uid: nick === '무주토박이' ? 'u3' : nick === '곤도라대기중' ? 'u4' : 'u2', nick, topic: m.topic, text, ts: Date.now(), replyTo: m.id, hidden: false });
-        CK.save(S); if (root.classList.contains('on')) { renderList(false); flash(m.id); say('내 질문에 새 답글이 달렸어요'); q('#ck-' + m.id)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } else renderHome();
-        setStep(3);
-      }, 3500);
-    }
+      setTimeout(() => { const [nick, text, uid] = AUTO[m.topic] || AUTO['기타']; arrive({ id: 'y' + Date.now(), uid, nick, topic: m.topic, text, ts: Date.now(), replyTo: m.id, hidden: false }); say('내 질문에 새 답글이 달렸어요'); setStep(3); }, 3500);
+    } else say('답글을 올렸어요');
   }
   function flash(id) { const el = q('#ck-' + id); const box = el && el.closest('.ck-m'); if (box) { box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } }
 
   document.addEventListener('click', e => {
-    const a = e.target.closest('[data-ck],[data-topic],[data-nt],[data-reply],[data-menu],[data-rep],[data-block],[data-doblock],[data-unblock],[data-peek],[data-del]');
+    const a = e.target.closest('[data-ck],[data-topic],[data-nt],[data-reply],[data-menu],[data-ckrep],[data-block],[data-doblock],[data-unblock],[data-peek],[data-del],[data-q]');
     if (!a) { if (e.target === dim) closeSheet(); return; }
     const d = a.dataset;
     if (d.ck === 'open') { e.preventDefault(); openChat(); }
+    else if (d.q) { if (d.q === 'bus' || d.q === 'report') showTool(d.q); else openBtn(d.q); }
     else if (d.ck === 'close') history.back();
     else if (d.ck === 'rules') openSheet(rulesHTML());
     else if (d.ck === 'sheetx') closeSheet();
-    else if (d.ck === 'noreply') { replyTo = null; renderComp(); }
+    else if (d.ck === 'flowx') { flowHidden = true; q('#ckFlow')?.remove(); }
+    else if (d.ck === 'latest') toBottom();
+    else if (d.ck === 'noreply') { reply = null; renderComp(); }
     else if (d.ck === 'send') send();
     else if (d.ck === 'agree') { S.me.nick = (q('#ckNick').value.trim() || '방문객').slice(0, 12); S.me.agreed = true; CK.save(S); const keep = q('#ckText')?.value; closeSheet(); renderComp(); if (keep) { q('#ckText').value = keep; syncSend(); if (!q('.ck-send').disabled) { send(); return; } } say('동의했어요 · 이제 글을 올릴 수 있어요'); }
-    else if (d.ck === 'reset') { S = CK.reset(); peek.clear(); replyTo = null; newTopic = null; topic = '전체'; closeSheet(); renderAll(true); say('샘플 대화를 처음 상태로 되돌렸어요'); }
-    else if (d.topic) { topic = d.topic; renderChips(); renderList(true); }
-    else if (d.nt) { newTopic = d.nt; renderComp(); }
-    else if (d.reply) { if (sheetOpen) closeSheet(); replyTo = d.reply; renderComp(); setTimeout(() => q('#ckText')?.focus(), 60); }
+    else if (d.ck === 'reset') { S = CK.reset(); peek.clear(); reply = null; newTopic = null; topic = '전체'; flowHidden = false; closeSheet(); renderAll('bottom'); say('샘플 대화를 처음 상태로 되돌렸어요'); }
+    else if (d.topic) { topic = d.topic; if (!reply) newTopic = topic === '전체' ? newTopic : topic; renderChips(); renderList('bottom'); renderComp(); }
+    else if (d.nt) { newTopic = d.nt; const keep = q('#ckText').value; renderComp(); q('#ckText').value = keep; syncSend(); }
+    else if (d.reply) { if (sheetOpen) closeSheet(); const keep = q('#ckText')?.value || ''; reply = { id: d.reply, root: d.root }; renderComp(); const t = q('#ckText'); t.value = keep; syncSend(); setTimeout(() => t.focus(), 60); }
     else if (d.menu) openSheet(menuHTML(d.menu));
-    else if (d.rep) { const [k, id] = d.rep.split(':'); openSheet(reportHTML(k, id), false); }
+    else if (d.ckrep) { const [k, id] = d.ckrep.split(':'); openSheet(reportHTML(k, id), false); }
     else if (d.block) openSheet(blockHTML(d.block), !sheetOpen);
-    else if (d.doblock) { if (!S.blocked.includes(d.doblock)) S.blocked.push(d.doblock); CK.save(S); peek.delete(d.doblock); closeSheet(); renderList(false); setStep(4); say('차단했어요 · 내 화면에서 숨겨져요'); }
-    else if (d.unblock) { S.blocked = S.blocked.filter(u => u !== d.unblock); CK.save(S); openSheet(rulesHTML(), false); renderList(false); }
-    else if (d.peek) { peek.add(d.peek); renderList(false); }
-    else if (d.del) { S.msgs = S.msgs.filter(m => m.id !== d.del && m.replyTo !== d.del); CK.save(S); closeSheet(); renderAll(false); say('삭제했어요'); }
+    else if (d.doblock) { if (!S.blocked.includes(d.doblock)) S.blocked.push(d.doblock); CK.save(S); peek.delete(d.doblock); closeSheet(); renderList('keep'); setStep(4); say('차단했어요 · 내 화면에서 숨겨져요'); }
+    else if (d.unblock) { S.blocked = S.blocked.filter(u => u !== d.unblock); CK.save(S); openSheet(rulesHTML(), false); renderList('keep'); }
+    else if (d.peek) { peek.add(d.peek); renderList('keep'); }
+    else if (d.del) { S.msgs = S.msgs.filter(m => m.id !== d.del && m.replyTo !== d.del); CK.save(S); closeSheet(); renderChips(); renderList('keep'); say('삭제했어요'); }
   });
   document.addEventListener('input', e => {
-    if (e.target.id === 'ckText') { e.target.style.height = 'auto'; e.target.style.height = Math.min(120, e.target.scrollHeight) + 'px'; syncSend(); }
+    if (e.target.id === 'ckText') { e.target.style.height = 'auto'; e.target.style.height = Math.min(100, e.target.scrollHeight) + 'px'; syncSend(); }
     if (e.target.id === 'ckAgree') q('[data-ck="agree"]').disabled = !e.target.checked;
+    const f = e.target.closest && e.target.closest('#ckRepForm'); if (f) syncRep(f);
   });
+  document.addEventListener('keydown', e => { if (e.target.id === 'ckText' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!q('.ck-send').disabled) send(); } });
   document.addEventListener('change', e => { const f = e.target.closest('#ckRepForm'); if (f) syncRep(f); });
-  document.addEventListener('input', e => { const f = e.target.closest('#ckRepForm'); if (f) syncRep(f); });
   function syncRep(f) { const r = f.querySelector('input[name=r]:checked'); f.querySelector('[type=submit]').disabled = !r || (r.value === '기타' && !f.querySelector('#ckMemo').value.trim()); }
   document.addEventListener('submit', e => {
     if (e.target.id !== 'ckRepForm') return; e.preventDefault();
@@ -1040,26 +1119,27 @@ const CK = (() => {
     S.reports.push({ id: 'r' + Date.now(), kind: f.dataset.kind, msgId: m.id, uid: m.uid, reason: f.querySelector('input[name=r]:checked').value, memo: f.querySelector('#ckMemo').value.trim(), ts: Date.now(), by: '나', status: 'open' });
     CK.save(S); setStep(4); openSheet(doneHTML(m.uid), false);
   });
-  document.addEventListener('focusin', e => { if (e.target.id === 'ckText' && !S.me.agreed) { e.target.blur(); openSheet(consentHTML()); } });
+  document.addEventListener('focusin', e => { if (e.target.id !== 'ckText') return; if (!S.me.agreed) { e.target.blur(); openSheet(consentHTML()); return; } root.classList.add('typing'); setTimeout(fit, 250); });
+  document.addEventListener('focusout', e => { if (e.target.id === 'ckText') setTimeout(() => { if (document.activeElement?.id !== 'ckText') { root.classList.remove('typing'); fit(); } }, 150); });
+  list.addEventListener('scroll', () => { if (unread && nearBottom()) { unread = 0; syncNew(); } }, { passive: true });
   addEventListener('popstate', e => {
     if (skipPop) { skipPop = false; e.stopImmediatePropagation(); return; }
     if (sheetOpen) { closeSheet(true); e.stopImmediatePropagation(); return; }
     if (root.classList.contains('on')) { closeChat(); e.stopImmediatePropagation(); }
   }, true);
-  // 운영자 화면에서 처리하고 돌아오면 바로 반영
-  addEventListener('pageshow', () => { S = CK.load(); renderHome(); if (root.classList.contains('on')) renderAll(false); });
-  addEventListener('storage', e => { if (e.key === CK.KEY) { S = CK.load(); renderHome(); if (root.classList.contains('on')) renderAll(false); } });
-  setInterval(() => { if (root.classList.contains('on') && !sheetOpen) renderList(false); }, 60000);
+  addEventListener('pageshow', () => { S = CK.load(); renderHome(); if (root.classList.contains('on')) renderAll('keep'); });
+  addEventListener('storage', e => { if (e.key === CK.KEY) { S = CK.load(); renderHome(); if (root.classList.contains('on')) { renderChips(); renderList('keep'); } } });
+  setInterval(() => { if (root.classList.contains('on') && !sheetOpen) renderList('keep'); }, 60000);
 
-  renderSvc && renderSvc(); renderHome();
-  // 캡처·시연용 바로가기: #chat #chat-consent #chat-menu #chat-report #chat-done #chat-block
+  renderHome();
+  // 캡처·시연용 바로가기: #ck-home #chat #chat-consent #chat-menu #chat-report #chat-done #chat-block
   const h = location.hash;
   if (h === '#ck-home') setTimeout(() => q('#ckHome').scrollIntoView(), 300);
   if (h.startsWith('#chat')) {
     history.replaceState(null, '', location.pathname); openChat();
     if (h === '#chat-consent') openSheet(consentHTML());
     if (h === '#chat-menu') openSheet(menuHTML('m7'));
-    if (h === '#chat-report') { openSheet(reportHTML('message', 'm7')); const r = sheet.querySelector('input[value="광고·스팸"]'); r.checked = true; syncRep(q('#ckRepForm')); }
+    if (h === '#chat-report') { openSheet(reportHTML('message', 'm7')); sheet.querySelector('input[value="광고·스팸"]').checked = true; syncRep(q('#ckRepForm')); }
     if (h === '#chat-done') openSheet(doneHTML('u6'));
     if (h === '#chat-block') openSheet(blockHTML('u6'));
   }
