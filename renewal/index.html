@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="description" content="무주 현장가이드 리뉴얼 디자인 시안 (비공식, 비교용)"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><path d=%22M3 27 13 9l5 8 3-4 8 14z%22 fill=%22%2315212c%22/></svg>">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>무주 현장가이드 · 리뉴얼 시안 비교 (운영 / R1–R4)</title>
+<title>무주 현장가이드 · 리뉴얼 시안 비교 (운영 / R1–R5)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;background:#e9ecef;color:#1c2127;letter-spacing:-.01em}
@@ -22,38 +22,47 @@ header p{color:#5c6670;margin:6px 0 0;font-size:14.5px;max-width:60em;line-heigh
 .phone{position:relative;width:300px;height:620px;border-radius:38px;background:#111418;padding:10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
 .phone iframe{width:390px;height:812px;border:0;border-radius:30px;transform:scale(.7179);transform-origin:0 0;background:#fff}
 .phone .clip{width:280px;height:600px;border-radius:30px;overflow:hidden}
+.col.final h2{color:#1d5fe8}.col.final .phone{box-shadow:0 0 0 3px #1d5fe8,0 20px 40px -20px rgba(0,0,0,.45)}
+.pick{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px}.pick span{font-weight:700}.pick label{display:inline-flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}.pick input{width:18px;height:18px}.pick button{font:inherit;font-size:13px;padding:6px 12px;border-radius:9px;border:1px solid #c8ced4;background:#fff;cursor:pointer}
+.col.off{display:none}
 .col a.open{display:inline-block;margin-top:10px;font-size:13.5px;color:#1c2127;font-weight:600}
 .list{display:none;padding:12px 20px 40px}
 .list a{display:block;background:#fff;border-radius:16px;padding:16px 18px;margin-bottom:10px;color:inherit;text-decoration:none}
 .list b{font-size:17px}.list small{display:block;color:#5c6670;margin-top:2px;font-size:13.5px;line-height:1.5}
 footer{max-width:1700px;margin:0 auto;padding:0 28px 40px;font-size:12.5px;color:#6b7680;line-height:1.7}
-@media (max-width:760px){.row{display:none}.list{display:block}header{padding:22px 20px 4px}.bar{display:none}footer{padding:0 20px 30px}}
+@media (max-width:760px){.row{display:none}.list{display:block}header{padding:22px 20px 4px}.bar,.pick{display:none}footer{padding:0 20px 30px}}
 </style>
 </head>
 <body>
 <header>
   <h1>무주 현장가이드 · 전면 리뉴얼 시안 비교</h1>
-  <p>운영 중인 화면과 새로 설계한 네 가지 시안(R1–R4)이에요. 같은 장소 데이터 351곳과 같은 기능을 쓰고, 정보 구조·메뉴 위치·화면 흐름이 모두 달라요. 각 화면은 실제 앱처럼 눌러볼 수 있어요. 시안에서 쓴 채팅 글은 운영 서버로 보내지 않아요.</p>
+  <p>운영 중인 화면과 새로 설계한 시안 R1–R4, 그리고 장점을 모은 최종 후보 R5예요. 아래 체크로 보고 싶은 화면만 골라 나란히 비교할 수 있어요. 같은 장소 데이터 351곳과 같은 기능을 쓰고, 정보 구조·메뉴 위치·화면 흐름이 모두 달라요. 각 화면은 실제 앱처럼 눌러볼 수 있어요. 시안에서 쓴 채팅 글은 운영 서버로 보내지 않아요.</p>
   <div class="bar"><button class="on" data-w="390">iPhone 14·15 (390)</button><button data-w="360">작은 안드로이드 (360)</button><button data-w="430">큰 화면 (430)</button><button id="reload">모두 새로고침</button></div>
+  <div class="pick" id="pick" role="group" aria-label="비교할 화면 고르기"><span>비교할 화면</span><label><input type="checkbox" value="live" checked>운영</label><label><input type="checkbox" value="r1" checked>R1</label><label><input type="checkbox" value="r2" checked>R2</label><label><input type="checkbox" value="r3" checked>R3</label><label><input type="checkbox" value="r4" checked>R4</label><label><input type="checkbox" value="r5" checked>R5</label><button data-preset="live,r5">운영 vs R5</button><button data-preset="live,r1,r2,r3,r4,r5">모두</button></div>
 </header>
 <section class="row" id="row">
-  <div class="col"><h2>현재 운영 <span>무주가이드</span></h2><p>지금 공개 중인 무주가이드예요. 비교용으로 보여주기만 하고 아무것도 바꾸지 않아요.</p><div class="phone"><div class="clip"><iframe title="현재 운영 화면" loading="lazy" src="https://youngsik1234.github.io/muju-guide/"></iframe></div></div><a class="open" href="https://youngsik1234.github.io/muju-guide/" target="_blank" rel="noopener">새 창으로 열기</a></div>
-  <div class="col"><h2>R1 <span>프리미엄 미니멀</span></h2><p>밝은 설원 사진과 얇은 숫자. 베이스·설천봉 두 고도로 날씨를 보여주고, 크기가 다른 타일과 떠 있는 탭 4개.</p><div class="phone"><div class="clip"><iframe title="R1 시안" loading="lazy" src="r1/"></iframe></div></div><a class="open" href="r1/" target="_blank">새 창으로 열기</a></div>
-  <div class="col"><h2>R2 <span>스마트 라이프</span></h2><p>흰 바탕과 코발트 포인트. 첫 문장에 지금 기온, 3D 아이콘 바로가기, 오른쪽 값이 보이는 줄 목록, 아래 탭 5개와 큰 행동 버튼.</p><div class="phone"><div class="clip"><iframe title="R2 시안" loading="lazy" src="r2/"></iframe></div></div><a class="open" href="r2/" target="_blank">새 창으로 열기</a></div>
-  <div class="col"><h2>R3 <span>프리미엄 여행 플랫폼</span></h2><p>검색 알약과 분류 아이콘 줄, 가로로 넘기는 큐레이션, 실제 위치 지도 조각을 쓴 장소 카드, 지도↔목록 전환.</p><div class="phone"><div class="clip"><iframe title="R3 시안" loading="lazy" src="r3/"></iframe></div></div><a class="open" href="r3/" target="_blank">새 창으로 열기</a></div>
-  <div class="col"><h2>R4 <span>럭셔리 스키 리조트</span></h2><p>남색과 샴페인 금색, 영문 세리프와 한글 명조. 몰입형 첫 화면, 서랍 메뉴, Resort·Explore·Concierge 세 단어 도크, 야간 지도.</p><div class="phone"><div class="clip"><iframe title="R4 시안" loading="lazy" src="r4/"></iframe></div></div><a class="open" href="r4/" target="_blank">새 창으로 열기</a></div>
+  <div class="col final" data-k="r5"><h2>R5 <span>최종 후보 · 장점 통합</span></h2><p>운영 배경 사진·기능 그대로, 흰 시트 위 4×2 입체 아이콘, 두 고도 기온, 출처를 밝힌 「지금 무주」, 주변 탐색·셔틀 전용 화면, 탭 5개.</p><div class="phone"><div class="clip"><iframe title="R5 시안" loading="lazy" src="r5/"></iframe></div></div><a class="open" href="r5/" target="_blank">새 창으로 열기</a></div>
+  <div class="col" data-k="live"><h2>현재 운영 <span>무주가이드</span></h2><p>지금 공개 중인 무주가이드예요. 비교용으로 보여주기만 하고 아무것도 바꾸지 않아요.</p><div class="phone"><div class="clip"><iframe title="현재 운영 화면" loading="lazy" src="https://youngsik1234.github.io/muju-guide/"></iframe></div></div><a class="open" href="https://youngsik1234.github.io/muju-guide/" target="_blank" rel="noopener">새 창으로 열기</a></div>
+  <div class="col" data-k="r1"><h2>R1 <span>프리미엄 미니멀</span></h2><p>밝은 설원 사진과 얇은 숫자. 베이스·설천봉 두 고도로 날씨를 보여주고, 크기가 다른 타일과 떠 있는 탭 4개.</p><div class="phone"><div class="clip"><iframe title="R1 시안" loading="lazy" src="r1/"></iframe></div></div><a class="open" href="r1/" target="_blank">새 창으로 열기</a></div>
+  <div class="col" data-k="r2"><h2>R2 <span>스마트 라이프</span></h2><p>흰 바탕과 코발트 포인트. 첫 문장에 지금 기온, 3D 아이콘 바로가기, 오른쪽 값이 보이는 줄 목록, 아래 탭 5개와 큰 행동 버튼.</p><div class="phone"><div class="clip"><iframe title="R2 시안" loading="lazy" src="r2/"></iframe></div></div><a class="open" href="r2/" target="_blank">새 창으로 열기</a></div>
+  <div class="col" data-k="r3"><h2>R3 <span>프리미엄 여행 플랫폼</span></h2><p>검색 알약과 분류 아이콘 줄, 가로로 넘기는 큐레이션, 실제 위치 지도 조각을 쓴 장소 카드, 지도↔목록 전환.</p><div class="phone"><div class="clip"><iframe title="R3 시안" loading="lazy" src="r3/"></iframe></div></div><a class="open" href="r3/" target="_blank">새 창으로 열기</a></div>
+  <div class="col" data-k="r4"><h2>R4 <span>럭셔리 스키 리조트</span></h2><p>남색과 샴페인 금색, 영문 세리프와 한글 명조. 몰입형 첫 화면, 서랍 메뉴, Resort·Explore·Concierge 세 단어 도크, 야간 지도.</p><div class="phone"><div class="clip"><iframe title="R4 시안" loading="lazy" src="r4/"></iframe></div></div><a class="open" href="r4/" target="_blank">새 창으로 열기</a></div>
 </section>
 <nav class="list" aria-label="시안 목록">
   <a href="https://youngsik1234.github.io/muju-guide/" target="_blank" rel="noopener"><b>현재 운영</b><small>지금 공개 중인 무주가이드 (비교용)</small></a>
+  <a href="r5/" style="outline:2px solid #1d5fe8"><b>R5 최종 후보</b><small>R1–R4와 운영의 장점을 모은 최종 후보 (운영 기능·배경 그대로)</small></a>
   <a href="r1/"><b>R1 프리미엄 미니멀</b><small>밝은 설원, 고도별 날씨, 떠 있는 탭 4개</small></a>
   <a href="r2/"><b>R2 스마트 라이프</b><small>흰 바탕, 3D 아이콘 바로가기, 큰 행동 버튼</small></a>
   <a href="r3/"><b>R3 프리미엄 여행 플랫폼</b><small>큐레이션, 지도 조각 카드, 지도↔목록</small></a>
   <a href="r4/"><b>R4 럭셔리 스키 리조트</b><small>남색·금색, 서랍 메뉴, 몰입형 첫 화면</small></a>
 </nav>
-<footer>배경·큐레이션 사진과 3D 아이콘은 AI로 만든 연출 이미지예요(실제 장소 사진이 아님). 장소 카드의 지도 조각은 OpenStreetMap 실제 위치예요. 날씨는 Open-Meteo 예보, 공지는 리조트 홈페이지 자동 확인 값이고, 슬로프 현황은 실시간 데이터가 없어 공식 화면으로 연결해요. 리조트와 관계없는 비공식 안내 시안이에요.</footer>
+<footer>배경·큐레이션 사진과 R2의 3D 아이콘은 AI로 만든 연출 이미지예요(실제 장소 사진이 아님). R5의 입체 아이콘은 SVG로 직접 그렸어요. 장소 카드의 지도 조각은 OpenStreetMap 실제 위치예요. 날씨는 Open-Meteo 예보, 공지는 리조트 홈페이지 자동 확인 값이고, 슬로프 현황은 실시간 데이터가 없어 공식 화면으로 연결해요. 리조트와 관계없는 비공식 안내 시안이에요.</footer>
 <script>
 const W={390:[390,812,.7179],360:[360,760,.7778],430:[430,900,.6512]};
 document.querySelectorAll('.bar [data-w]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bar [data-w]').forEach(x=>x.classList.toggle('on',x===b));const [w,h,s]=W[b.dataset.w];document.querySelectorAll('.phone iframe').forEach(f=>{f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+s+')'})});
+const pick=document.getElementById('pick'),apply=()=>{const on=[...pick.querySelectorAll('input')].filter(i=>i.checked).map(i=>i.value);document.querySelectorAll('.col[data-k]').forEach(c=>c.classList.toggle('off',!on.includes(c.dataset.k)));try{localStorage.setItem('mg_cmp',on.join(','))}catch(e){}};
+try{const sv=localStorage.getItem('mg_cmp');if(sv)pick.querySelectorAll('input').forEach(i=>i.checked=sv.split(',').includes(i.value))}catch(e){}
+pick.addEventListener('change',apply);pick.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const v=b.dataset.preset.split(',');pick.querySelectorAll('input').forEach(i=>i.checked=v.includes(i.value));apply()});apply();
 document.getElementById('reload').onclick=()=>document.querySelectorAll('.phone iframe').forEach(f=>f.src=f.src);
 </script>
 </body>

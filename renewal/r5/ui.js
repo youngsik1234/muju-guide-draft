@@ -1,0 +1,563 @@
+/* R5 최종 후보 — 화면 그리기. 기능·데이터는 core5.js(MG) */
+(() => {
+  const { $, $$, esc, ic } = MG;
+  const I3 = n => `i3/${n}.svg`;
+  const img3 = (n, cls = '', alt = '') => `<img class="${cls}" src="${I3(n)}" alt="${alt}" width="96" height="96" decoding="async">`;
+  const CAT3 = { '곤도라·스키': 'slope', '렌탈샵': 'rental', '주차장': 'parking', '먹거리': 'food', '카페': 'cafe', '편의점·마트': 'store', '생활편의': 'aid', '숙소·체크인': 'stay', '놀거리': 'play', '골프': 'golf', '명소': 'sight' };
+  const iconOf = p => /곤도라/.test(p.n + p.s) && p.b === '곤도라·스키' ? 'gondola' : ['약국', '병원'].includes(p.k) ? 'aid' : p.b === '놀거리' && /계곡|폭포|사찰|관광|산책|전망|등산/.test(p.k + p.s + p.n) ? 'sight' : CAT3[p.b] || 'map';
+  const SHORT = { '곤도라·스키': '곤도라·스키', '렌탈샵': '렌탈', '주차장': '주차장', '먹거리': '먹거리', '카페': '카페', '편의점·마트': '편의점', '생활편의': '생활편의', '숙소·체크인': '숙소', '놀거리': '놀거리', '골프': '골프' };
+  const TITLE = { home: '', near: '주변 탐색', cat: '주변 탐색', map: '지도', chat: '현장 채팅', all: '전체', weather: '날씨', status: '현장 상황', gondola: '관광곤도라', shuttle: '셔틀버스', webcams: '실시간 웹캠', slopes: '슬로프 현황',
+    search: '검색', car: '내 차 위치', parking: '주차장', notices: '공지사항', sos: '긴급 연락', transport: '귀가·교통', kids: '아이와 함께', saved: '즐겨찾기', about: '이 시안에 대해', settings: '언어·계절·배경', place: '', col: '추천', nearby: '주변 명소' };
+  const TABS = ['home', 'near', 'map', 'chat', 'all'];
+  const TABOF = { cat: 'near', nearby: 'near', col: 'near', place: 'near', search: 'near', saved: 'all', parking: 'home', car: 'home', shuttle: 'home', gondola: 'home', weather: 'home', webcams: 'home', status: 'home', slopes: 'home', notices: 'home', sos: 'all', transport: 'all', kids: 'all', settings: 'all', about: 'all' };
+  const deg = v => v == null ? '–' : Math.round(v) + '°';
+  const ext = (u, label, cls = 'btn gray block') => `<a class="${cls}" href="${u}" target="_blank" rel="noopener">${label}</a>`;
+  const BASE_LABEL = () => MG.st.base === 'me' ? (MG.me ? '내 위치' : '설천하우스') : MG.st.base;
+  const tag = k => ({ tt: '<span class="src tt">시간표</span>', live: '<span class="src live">예보</span>', off: '<span class="src off">공식 안내</span>', op: '<span class="src op">운영자 안내</span>', cam: '<span class="src live">실시간</span>' }[k] || '');
+
+  /* ---------- 배경: 운영 사진 원본 그대로 사용 ---------- */
+  const BG_DAY = { 겨울: 'c-winter', 봄: 'c-spring', 여름: 'c-summer', 가을: 'c-autumn' };
+  const BG_NIGHT = { 겨울: 'a-winter', 봄: 'n-spring', 여름: 'n-summer', 가을: 'n-autumn' }; // 겨울 밤 = 운영 야간 리조트 원본. 봄·여름·가을 밤 = 운영 낮 사진과 같은 구도로 새로 만든 AI 이미지(R5)
+  function bgFor(season = MG.SEASON, night = MG.isNight()) {
+    if (night && BG_NIGHT[season]) return { src: `img/${BG_NIGHT[season]}.webp`, tone: false, label: '야간 리조트' };
+    return { src: `img/${BG_DAY[season]}.webp`, tone: night, label: night ? '저녁 톤' : '낮' };
+  }
+
+  /* ---------- 장소 줄 ---------- */
+  const where = p => p.r === '리조트 밖' ? (p.a || p.z) : (p.z || p.a);
+  const qBadge = p => p.q === '확인 필요' ? '<span class="bd">위치 확인중</span>' : p.q === '건물 기준' ? '<span class="bd" style="background:#eef0f3;color:#4a5566">건물 기준</span>' : '';
+  function placeRow(p) {
+    const k = MG.km(p), on = MG.isFav(p);
+    return `<div class="pl"><a class="pla" data-go="place/${p.i}"><span class="th">${img3(iconOf(p))}</span><span class="pt"><b><span class="pn">${esc(p.n)}</span>${qBadge(p)}</b><small>${esc(p.s || p.k)}${where(p) ? ' · ' + esc(where(p)) : ''}</small>${p.h ? `<small>${esc(p.h.split('\n')[0])}</small>` : ''}</span>
+      <span class="pd num">${k != null ? MG.fmtKm(k) : '–'}<small>${k != null ? MG.walk(k) : '위치 확인중'}</small></span></a>
+      <button class="fv ${on ? 'on' : ''}" data-fav="${p.i}" aria-pressed="${on}" aria-label="${esc(p.n)} 즐겨찾기">${ic('heart')}</button>
+      <span class="pmini">${p.la != null ? `<a href="${MG.navUrl(p)}" target="_blank" rel="noopener">${ic('navigation')}길찾기</a>` : ''}${p.t ? `<a href="${MG.tel(MG.telOf(p.t) || p.t)}">${ic('phone')}전화</a>` : ''}</span></div>`;
+  }
+  function placeList(L, step = 10) {
+    if (!L.length) return `<div class="empty">${img3('map')}<b>여기에 맞는 곳이 없어요</b>다른 분류나 검색어로 찾아보세요</div>`;
+    const id = 'L' + Math.random().toString(36).slice(2, 7);
+    setTimeout(() => { const box = document.getElementById(id); if (!box) return; let n = step; const m = box.nextElementSibling;
+      m && m.classList.contains('morebtn') && m.addEventListener('click', () => { n += step; box.insertAdjacentHTML('beforeend', L.slice(n - step, n).map(placeRow).join('')); if (n >= L.length) m.remove(); else m.textContent = `${L.length - n}곳 더 보기`; MG.haptic(); }); });
+    return `<div class="plist" id="${id}">${L.slice(0, step).map(placeRow).join('')}</div>${L.length > step ? `<button class="morebtn">${L.length - step}곳 더 보기</button>` : ''}`;
+  }
+  document.addEventListener('click', e => {
+    const f = e.target.closest('[data-fav]'); if (!f) return; e.preventDefault(); e.stopPropagation();
+    const p = MG.byId(f.dataset.fav); if (!p) return; const on = MG.toggleFav(p);
+    $$(`[data-fav="${p.i}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    MG.toast(on ? '즐겨찾기에 담았어요' : '즐겨찾기에서 뺐어요');
+  }, true);
+
+  /* 거리 기준 선택 (바텀시트) */
+  const baseBtn = () => `<button class="chp" data-basepick>${ic('locate-fixed')}${esc(BASE_LABEL())} 기준</button>`;
+  function pickBase() {
+    const s = MG.sheet(`<h3>거리 기준</h3><div class="rows">${[['설천하우스', '설천하우스', '곤도라·스키하우스 쪽'], ['만선하우스', '만선하우스', '만선 베이스 쪽'], ['me', '내 위치', '휴대폰 위치 사용 (권한 필요)']].map(([k, l, d]) => `<button class="mrow" data-b="${k}" style="width:100%;text-align:left">${ic(k === 'me' ? 'locate-fixed' : 'map-pin')}<span class="rt"><b>${l}</b><small>${d}</small></span>${MG.st.base === k ? ic('check') : ''}</button>`).join('')}</div>`);
+    s.body.addEventListener('click', async e => { const b = e.target.closest('[data-b]'); if (!b) return;
+      if (b.dataset.b === 'me') { try { MG.toast('위치를 찾는 중…'); await MG.locate(); } catch (er) { MG.toast(er === 'denied' ? '위치 권한을 허용해 주세요' : '위치를 찾지 못했어요'); return; } }
+      MG.setBase(b.dataset.b); s.close(); setTimeout(() => MG.rerender(), 300); });
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-basepick]')) { e.preventDefault(); pickBase(); } });
+
+  /* 사진 추천 묶음 (사진은 AI 연출, 목록은 운영 데이터) */
+  const COLS = [
+    { id: 'soup', img: 'r3_food', t: '눈 오는 날, 뜨끈한 한 그릇', s: '국밥·찌개·칼국수·순두부', w: 1, f: p => p.b === '먹거리' && /국밥|설렁탕|찌개|칼국수|해장국|순대|두부|매운탕/.test(p.s + p.n) || /어죽/.test(p.n) },
+    { id: 'gondola', img: 'r3_gondola', t: '곤도라 타고 설천봉으로', s: '매표소·탑승장·정상', w: 1, f: p => p.b === '곤도라·스키' },
+    { id: 'rental', img: 'r3_ski', t: '장비는 가까운 곳에서', s: '스키·보드 렌탈샵', w: 1, f: p => p.b === '렌탈샵' },
+    { id: 'cafe', img: 'r3_cafe', t: '리조트 안에서 커피 한 잔', s: '걸어서 갈 수 있는 카페', w: 1, f: p => p.b === '카페' && p.r === '리조트 안' },
+    { id: 'kids', img: 'r3_sled', t: '아이와 눈놀이', s: '눈썰매장·스키학교·어린이나라', w: 1, go: 'kids' },
+    { id: 'stay', img: 'r3_stay', t: '오늘 밤 머무는 곳', s: '체크인·호텔·콘도', w: 1, f: p => p.b === '숙소·체크인' },
+    { id: 'valley', img: 'r3_valley', t: '구천동 계곡 따라', s: '계곡·폭포·백련사', w: 0, f: p => p.b === '놀거리' && /계곡|관광|폭포|사찰/.test(p.k + p.s) },
+    { id: 'trail', img: 'r3_trail', t: '덕유산 능선 산책', s: '산책로·설천봉·향적봉', w: 0, f: p => /산책로/.test(p.s) || p.z === '설천봉·향적봉' },
+  ];
+  const colOrder = () => [...COLS].sort((a, b) => MG.SEASON === '겨울' ? b.w - a.w : a.w - b.w);
+  const colList = c => MG.P.filter(p => c.f(p)).sort((a, b) => (MG.km(a) ?? 99) - (MG.km(b) ?? 99));
+  const pcard = (c, sm = '') => `<a class="pcard ${sm}" data-go="${c.go || 'col/' + c.id}"><img src="img/${c.img}.webp" alt="" loading="lazy" decoding="async"><span class="ai">AI 연출 이미지</span><span class="tx"><b>${c.t}</b><small>${c.s}${c.f ? ' · ' + colList(c).length + '곳' : ''}</small></span></a>`;
+  function railDots(el) { // 이미지 슬라이드 위치 점
+    $$('.rail[data-dots]', el).forEach(r => { const d = r.nextElementSibling; if (!d) return; const n = r.children.length; d.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+      r.addEventListener('scroll', () => { const w = r.children[0].getBoundingClientRect().width + 12, i = Math.round(r.scrollLeft / w); $$('i', d).forEach((x, j) => x.classList.toggle('on', j === Math.min(i, n - 1))); }, { passive: true }); });
+  }
+
+  const V = {};
+
+  /* ================= 홈 ================= */
+  V.home = el => {
+    const w = MG.WX, b = w.base, t = w.top, S = MG.SEASON, bg = bgFor(), sh = MG.shuttle(), C = MG.LITE.settings || {}, N = MG.LITE.notices;
+    const gon = (C['곤도라'] || '').trim(), gonBad = /중지|멈춤|운휴|중단/.test(gon), appN = (C['공지'] || '').trim();
+    const nx = sh.town.go, nb = sh.town.back, live = sh.routes.find(r => r.live);
+    const windy = t && (t.w >= 12 || t.gust >= 15);
+    const F = MG.favs().slice(0, 8), RC = MG.recents().filter(p => !MG.isFav(p)).slice(0, 4);
+    el.innerHTML = `
+    <section class="hero" aria-label="오늘의 리조트">
+      <img class="bg ${bg.tone ? 'night-tone' : ''}" id="heroBg" src="${bg.src}" alt="" fetchpriority="high" decoding="async">
+      <div class="hero-chips">
+        <button class="chip-g" data-sheet="lang" title="언어 선택">${ic('globe')}${{ ko: '한국어', en: 'EN', zh: '中文' }[MG.LANG]}</button>
+        <button class="chip-g" data-sheet="season" title="계절·배경 선택">${ic(S === '겨울' ? 'snowflake' : S === '여름' ? 'sun' : S === '가을' ? 'leaf' : 'flower')}${S}${MG.prefs.season === 'auto' ? '' : ' · 직접 선택'}</button>
+        <span class="chip-g unof" style="margin-left:auto">비공식</span>
+      </div>
+      <div class="hero-in">
+        <p class="hero-meta">${MG.today()} · 무주 덕유산 리조트</p>
+        <div class="hero-temp">${b ? `<b class="num">${deg(b.t)}</b><span class="wx">${ic(MG.WMO(b.code)[0])}<span>${MG.WMO(b.code)[1]}</span><small class="num">체감 ${deg(b.feel)} · 최저 ${deg(b.lo)} / 최고 ${deg(b.hi)}</small></span>`
+          : w.state === 'fail' ? `<span class="wx"><span>날씨를 불러오지 못했어요</span><small>잠시 뒤 다시 확인해 주세요</small></span>` : `<b class="sk" style="width:120px;height:64px;display:block;--sk:rgba(255,255,255,.25)"></b>`}</div>
+      </div>
+      <span class="hero-ai">배경: AI 연출 이미지</span>
+    </section>
+    <div class="sheet5">
+      <div class="alt" role="group" aria-label="고도별 기온">
+        <a data-go="weather" class="press">${ic('house')}<span><small>베이스 780m</small><b class="num">${b ? deg(b.t) : '–'}</b></span></a>
+        <a data-go="weather" class="press">${ic('mountain-snow')}<span><small>설천봉 1,520m</small><b class="num">${t ? deg(t.t) : '–'}</b></span></a>
+        <a data-go="weather" class="wind" title="설천봉 바람"><small>정상 바람</small><b class="num" style="color:${windy ? 'var(--red)' : 'inherit'}">${t ? Math.round(t.w) + 'm/s' : '–'}</b></a>
+      </div>
+      <nav class="quick" aria-label="주요 기능">
+        ${[['gondola', 'gondola', '곤도라'], ['shuttle', 'shuttle', '셔틀'], ['car', 'car', '내 차'], ['parking', 'parking', '주차장'], ['webcams', 'webcam', '웹캠'], ['cat/먹거리', 'food', '먹거리'], ['cat/렌탈샵', 'rental', '렌탈'], ['chat', 'chat', '현장 채팅']]
+          .map(([g, i, n]) => `<a data-go="${g}">${img3(i)}<span>${n}</span></a>`).join('')}
+      </nav>
+      <section class="sec">
+        <div class="sec-h"><div><h2>지금 무주</h2><p>${MG.today()} 기준 · 중요한 것부터</p></div><a data-go="status">현장 상황${ic('chevron-right')}</a></div>
+        <div class="now">
+          ${appN ? `<a class="nrow hot" data-go="notices">${img3('notice', 'nic')}<span class="nt"><b>${esc(appN)}</b><small>${tag('op')}앱 공지</small></span></a>` : ''}
+          ${gon ? `<a class="nrow ${gonBad ? 'hot' : ''}" data-go="gondola">${img3('gondola', 'nic')}<span class="nt"><b>관광곤도라 · ${esc(gon)}</b><small>${tag('op')}운영자가 입력한 안내</small></span></a>` : ''}
+          <a class="nrow" data-go="shuttle">${img3('shuttle', 'nic')}<span class="nt"><b>무주읍 셔틀 다음 출발</b><small>${tag('tt')}${nx ? '무주읍 → 리조트' : nb ? '리조트 → 무주읍' : '오늘 운행이 끝났어요'}</small></span><span class="nv num">${nx || nb ? `<b>${(nx || nb).at}</b><small>${(nx || nb).in}분 뒤</small>` : '<b style="color:var(--mute);font-size:15px">운행 끝</b>'}</span></a>
+          <a class="nrow" data-go="gondola">${img3('gondola', 'nic')}<span class="nt"><b>관광곤도라 운영시간</b><small>${tag('off')}운행 여부는 공식 공지 확인</small></span><span class="nv num"><b style="font-size:16px">${MG.GON.hours.split(' (')[0]}</b><small>하행 16:30</small></span></a>
+          <a class="nrow" data-go="shuttle">${img3('bus-stop', 'nic')}<span class="nt"><b>리조트 단지 셔틀</b><small>${tag('tt')}${live ? esc(live.n) + ' · 약 15분 간격' : sh.winter ? '지금은 운행 시간이 아니에요' : '겨울 시즌에만 운행'}</small></span><span class="nv"><span class="pill ${live ? 'green' : 'gray'}">${live ? '운행 시간' : '운행 안 함'}</span></span></a>
+          <a class="nrow ${windy ? 'hot' : ''}" data-go="weather">${img3('weather', 'nic')}<span class="nt"><b>설천봉 바람 ${t ? (windy ? '강함' : '보통') : ''}</b><small>${tag('live')}${t ? `돌풍 ${Math.round(t.gust)}m/s · Open-Meteo` : '예보 확인 중'}</small></span><span class="nv num"><b>${t ? Math.round(t.w) + '<small style="display:inline;font-size:13px">m/s</small>' : '–'}</b></span></a>
+          ${N && N.items[0] ? `<a class="nrow" href="${N.items[0].url}" target="_blank" rel="noopener">${img3('notice', 'nic')}<span class="nt"><b>${esc(N.items[0].title)}</b><small>${tag('off')}리조트 공지 · ${N.items[0].date}</small></span></a>`
+            : `<a class="nrow" data-go="notices">${img3('notice', 'nic')}<span class="nt"><b>${MG.LITE.state === 'fail' ? '공지를 불러오지 못했어요' : '리조트 공지 확인 중'}</b><small>${tag('off')}리조트 홈페이지</small></span></a>`}
+        </div>
+        <p class="legend">${tag('tt')}정해진 시간표 ${tag('live')}날씨 예보 ${tag('off')}리조트 공식 ${tag('op')}앱 운영자 입력 — 슬로프·리프트 실시간 현황은 공식 화면에서 확인해요.</p>
+      </section>
+      <section class="sec">
+        <div class="sec-h"><div><h2>${S === '겨울' ? '겨울 무주 추천' : '이번 계절 무주 추천'}</h2><p>운영 중인 장소 데이터로 고른 묶음</p></div><a data-go="near">주변 탐색${ic('chevron-right')}</a></div>
+        <div class="hscroll rail" data-dots>${colOrder().map(c => pcard(c)).join('')}</div><div class="dots" aria-hidden="true"></div>
+      </section>
+      ${F.length || RC.length ? `<section class="sec"><div class="sec-h"><div><h2>즐겨찾기${RC.length ? '·최근' : ''}</h2></div><a data-go="saved">모두${ic('chevron-right')}</a></div>
+        <div class="chips scroll">${F.map(p => `<a class="chp" data-go="place/${p.i}">${ic('heart')}<span class="pn" style="font-size:14px;color:inherit">${esc(p.n)}</span></a>`).join('')}${RC.map(p => `<a class="chp" data-go="place/${p.i}">${ic('history')}<span class="pn" style="font-size:14px;color:inherit">${esc(p.n)}</span></a>`).join('')}</div></section>` : ''}
+      <section class="sec">
+        <div class="sec-h"><div><h2>현장 도구</h2></div></div>
+        <div class="allgrid">${[['transport', 'taxi', '귀가·교통'], ['kids', 'kids', '아이와 함께'], ['weather', 'weather', '날씨'], ['slopes', 'slope', '슬로프'], ['map', 'map', '지도'], ['sos', 'sos', '긴급 연락']].map(([g, i, n]) => `<a data-go="${g}">${img3(i)}${n}</a>`).join('')}</div>
+      </section>
+      <section class="sec">
+        <div class="box"><b>${MG.TIP[S][0]}</b> · ${MG.TIP[S][1]}</div>
+        <p class="note" style="margin-top:14px">리조트와 관계없는 비공식 안내예요. 영업시간·요금은 바뀔 수 있으니 방문 전 전화로 확인해 주세요. 배경 사진은 AI로 만든 분위기 이미지로, 실제 리조트 사진이 아니에요. 장소 ${MG.P.length}곳 · ${MG.DATA.source === 'sheet' ? '시트 최신 정보' : '기본 데이터'} · <a data-go="about" style="text-decoration:underline">이 시안에 대해</a></p>
+      </section>
+    </div>`;
+    railDots(el);
+  };
+
+  /* 언어·계절 시트 (홈 첫 화면에서 바로) */
+  function sheetLang() {
+    const s = MG.sheet(`<h3>언어</h3><div class="opt">${[['ko', '한국어'], ['en', 'English'], ['zh', '中文']].map(([k, l]) => `<button data-l="${k}" class="${MG.LANG === k ? 'on' : ''}" aria-pressed="${MG.LANG === k}">${l}</button>`).join('')}</div><p class="note" style="margin-top:12px">가게 이름은 한국어 그대로 보여요. 운영 앱과 같은 번역 문구를 써요.</p>`);
+    s.body.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) MG.setLang(b.dataset.l); });
+  }
+  function seasonPanel() {
+    const S = ['auto', '봄', '여름', '가을', '겨울'], B = [['auto', '자동'], ['day', '낮'], ['night', '밤']];
+    const prevs = ['봄', '여름', '가을', '겨울'].map(x => { const d = bgFor(x, false), n = bgFor(x, true); return [x, d, n]; });
+    return `<div class="blk-h"><h2>계절</h2><small>버튼 순서·추천·배경이 바뀌어요</small></div>
+      <div class="opt" style="--n:5">${S.map(k => `<button data-season="${k}" class="${MG.prefs.season === k ? 'on' : ''}" aria-pressed="${MG.prefs.season === k}">${k === 'auto' ? '자동' : k}</button>`).join('')}</div>
+      <p class="note" style="margin-top:6px">자동: 한국 시간 기준 지금은 <b>${MG.autoSeason()}</b>이에요.</p>
+      <div class="blk-h" style="margin-top:16px"><h2>배경 시간</h2><small>자동은 해 뜨고 지는 시각 기준</small></div>
+      <div class="opt">${B.map(([k, l]) => `<button data-bgm="${k}" class="${MG.prefs.bg === k ? 'on' : ''}" aria-pressed="${MG.prefs.bg === k}">${l}</button>`).join('')}</div>
+      <div class="blk-h" style="margin-top:16px"><h2>배경 사진 고르기</h2></div>
+      <div class="bgprev">${prevs.flatMap(([x, d, n]) => [[x, 'day', d], [x, 'night', n]]).map(([x, m, v]) => `<button data-pick="${x}|${m}" class="${MG.SEASON === x && (MG.isNight() ? 'night' : 'day') === m ? 'on' : ''}" aria-label="${x} ${m === 'night' ? '밤' : '낮'} 배경"><img src="${v.src}" alt="" loading="lazy" class="${v.tone ? 'night-tone' : ''}"><span>${x} ${m === 'night' ? '밤' : '낮'}</span></button>`).join('')}</div>
+      <p class="note" style="margin-top:8px">낮 배경과 겨울 밤 배경은 운영 앱 원본 그대로예요. 봄·여름·가을 밤 배경은 원본과 같은 구도로 새로 만든 AI 이미지예요.</p>
+      ${MG.prefs.season !== 'auto' || MG.prefs.bg !== 'auto' ? `<button class="btn sub block" data-autoall style="margin-top:12px">${ic('rotate-ccw')}모두 자동으로 되돌리기</button>` : ''}`;
+  }
+  function bindSeason(root, after) {
+    root.addEventListener('click', e => {
+      const a = e.target.closest('[data-season]'), b = e.target.closest('[data-bgm]'), c = e.target.closest('[data-pick]'), d = e.target.closest('[data-autoall]');
+      if (a) MG.setSeason(a.dataset.season); else if (b) MG.setBg(b.dataset.bgm); else if (c) { const [x, m] = c.dataset.pick.split('|'); MG.prefs.season = x; MG.setBg(m); } else if (d) { MG.prefs.season = 'auto'; MG.setBg('auto'); } else return;
+      MG.haptic(); after();
+    });
+  }
+  function sheetSeason() {
+    const s = MG.sheet(`<h3>계절·배경</h3><div id="spn">${seasonPanel()}</div>`);
+    bindSeason(s.body, () => { $('#spn', s.body).innerHTML = seasonPanel(); });
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-sheet]'); if (!b) return; e.preventDefault(); ({ lang: sheetLang, season: sheetSeason })[b.dataset.sheet](); });
+  MG.on('season', () => { const r = MG.route; if (r && ['home', 'near', 'settings', 'kids'].includes(r.name)) swapHero(); });
+  function swapHero() { // 배경 자연스럽게 바꾸기
+    const old = $('#heroBg'); if (!old) return MG.rerender(); const bg = bgFor();
+    if (old.getAttribute('src') === bg.src && old.classList.contains('night-tone') === bg.tone) return MG.rerender();
+    const n = new Image(); n.className = 'bg next' + (bg.tone ? ' night-tone' : ''); n.alt = ''; n.src = bg.src;
+    n.onload = () => { old.after(n); requestAnimationFrame(() => { n.classList.remove('next'); old.style.opacity = 0; }); setTimeout(() => { old.remove(); n.id = 'heroBg'; const y = scrollY; MG.rerender(); scrollTo(0, y); }, MG.reduce.matches ? 0 : 620); };
+  }
+
+  /* ================= 날씨 ================= */
+  let wxSide = 'base';
+  V.weather = el => {
+    const w = MG.WX;
+    if (!w.base) { el.innerHTML = w.state === 'fail' ? `<div class="empty">${img3('weather')}<b>날씨를 불러오지 못했어요</b>인터넷 연결을 확인하고 다시 시도해 주세요<br><button class="btn" data-retry="wx">${ic('rotate-ccw')}다시 시도</button></div>`
+      : `<div class="page"><div class="wxcmp"><div class="wxc sk" style="height:150px"></div><div class="wxc sk" style="height:150px"></div></div><div class="sk" style="height:120px;margin-top:12px;border-radius:20px"></div></div>`; return; }
+    const card = (x, n, cls) => `<div class="wxc ${cls}"><small>${n}</small><div class="t num">${deg(x.t)}</div><div class="s">${ic(MG.WMO(x.code)[0])}${MG.WMO(x.code)[1]}</div><div class="m num">체감 ${deg(x.feel)}<br>최저 ${deg(x.lo)} / 최고 ${deg(x.hi)}</div></div>`;
+    const x = w[wxSide], top = w.top, windy = top.w >= 12 || top.gust >= 15;
+    el.innerHTML = `<div class="page-h"><h1>고도별 날씨</h1><p>베이스와 설천봉은 기온과 바람이 크게 달라요.</p></div>
+      <div class="page"><div class="wxcmp">${card(w.base, '리조트 베이스 · 780m', '')}${card(w.top, '설천봉 · 1,520m', 'top')}</div>
+      <p class="note num" style="margin-top:8px">${tag('live')}Open-Meteo 예보 ${w.base.time.slice(11)} 기준 · 고도 차이 약 ${Math.round(w.base.t - w.top.t)}°</p></div>
+      <section class="blk"><div class="blk-h"><h2>시간별</h2></div><div class="seg" role="tablist" style="margin-bottom:10px"><button role="tab" data-ws="base" class="${wxSide === 'base' ? 'on' : ''}" aria-selected="${wxSide === 'base'}">베이스</button><button role="tab" data-ws="top" class="${wxSide === 'top' ? 'on' : ''}" aria-selected="${wxSide === 'top'}">설천봉</button></div>
+        <div class="hscroll hours">${x.hours.map((h, i) => `<div class="hr ${i ? '' : 'now'}"><span>${i ? h.t.slice(11, 13) + '시' : '지금'}</span>${ic(MG.WMO(h.code)[0])}<b class="num">${deg(h.temp)}</b></div>`).join('')}</div></section>
+      <section class="blk"><div class="blk-h"><h2>설천봉 바람</h2>${windy ? '<span class="pill red">강함</span>' : '<span class="pill green">보통</span>'}</div>
+        <div class="rows"><div class="row">${ic('wind')}<span class="rt"><b>평균 바람</b><small>곤도라 운행에 영향</small></span><span class="rv num">${Math.round(top.w)}m/s</span></div>
+        <div class="row">${ic('tornado')}<span class="rt"><b>돌풍</b></span><span class="rv num">${Math.round(top.gust)}m/s</span></div>
+        <div class="row">${ic('sunrise')}<span class="rt"><b>해 뜨고 지는 시각</b></span><span class="rv num">${w.base.sunrise.slice(11)} / ${w.base.sunset.slice(11)}</span></div></div>
+        <div class="box ${windy ? 'red' : 'blue'}" style="margin-top:10px">${MG.windNote(top)} 예보값이라 실제 운행과 다를 수 있어요.</div></section>`;
+    $$('[data-ws]', el).forEach(b => b.addEventListener('click', () => { wxSide = b.dataset.ws; MG.rerender(); }));
+  };
+  document.addEventListener('click', e => { const r = e.target.closest('[data-retry]'); if (!r) return; ({ wx: () => { MG.WX.state = 'idle'; MG.WX.p = null; MG.weather(); }, lite: () => MG.lite(), chat: () => MG.chatList() })[r.dataset.retry](); MG.toast('다시 불러오는 중…'); });
+
+  /* ================= 현장 상황 · 슬로프 · 웹캠 ================= */
+  const mrow = ({ go, href, icon, i3, t, s, v }) => `<a class="mrow" ${go ? `data-go="${go}"` : `href="${href}" ${/^tel:/.test(href) ? '' : 'target="_blank" rel="noopener"'}`}>${i3 ? img3(i3, '', '').replace('<img', '<img style="width:40px;height:40px"') : ic(icon)}<span class="rt"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${v ? `<span class="val">${v}</span>` : ''}${ic(href && !go ? (/^tel:/.test(href) ? 'phone' : 'arrow-up-right') : 'chevron-right', 'ic chev')}</a>`;
+  V.status = el => {
+    el.innerHTML = `<div class="page-h"><h1>현장 상황</h1><p>이 앱이 직접 확인하는 정보와 공식 화면으로 연결하는 정보를 나눠 보여줘요.</p></div>
+      <section class="blk"><div class="blk-h"><h2>여기서 바로</h2></div>
+        ${mrow({ go: 'weather', i3: 'weather', t: '고도별 날씨·바람', s: '예보 · Open-Meteo' })}${mrow({ go: 'gondola', i3: 'gondola', t: '관광곤도라', s: '운영시간·요금 (공식 안내 ' + MG.GON.checked + ')' })}
+        ${mrow({ go: 'shuttle', i3: 'shuttle', t: '셔틀버스', s: '시간표 · 2026 시즌' })}${mrow({ go: 'notices', i3: 'notice', t: '공지사항', s: '리조트 공지 자동 확인' })}</section>
+      <section class="blk"><div class="blk-h"><h2>공식 화면에서</h2></div>
+        ${mrow({ go: 'slopes', i3: 'slope', t: '슬로프 오픈 현황', s: '리조트가 직접 갱신' })}${mrow({ go: 'webcams', i3: 'webcam', t: '실시간 웹캠', s: '설천·만선·설천봉' })}
+        <div class="box warn" style="margin-top:10px">슬로프·리프트 운행 현황은 이 앱이 직접 받지 못해요. 잘못된 정보를 보여주지 않도록 공식 화면으로 연결해요.</div></section>`;
+  };
+  V.slopes = el => {
+    el.innerHTML = `<div class="page-h">${img3('slope', 'lead-ic')}<h1>오픈한 슬로프는<br>공식 화면에서 확인해요</h1><p>리조트가 직접 갱신하는 정보라 이 앱에서 대신 보여주지 않아요.</p></div>
+      <div class="page" style="display:grid;gap:8px">${ext(MG.SLOPE, `${ic('mountain-snow')}공식 슬로프 현황 열기`, 'btn block')}${ext(MG.GON.notices, `${ic('megaphone')}휴장·야간 운영 공지`, 'btn gray block')}<a class="btn sub block" data-go="webcams">${ic('video')}웹캠으로 눈 상태 보기</a></div>
+      <section class="blk"><div class="blk-h"><h2>슬로프 근처 시설</h2><small>${BASE_LABEL()}에서 가까운 순</small></div>${placeList(MG.list({ cat: '곤도라·스키' }))}</section>`;
+  };
+  V.webcams = el => {
+    const [a, b, all] = MG.CAMS;
+    el.innerHTML = `<div class="page-h"><h1>실시간 웹캠</h1><p>리조트 공식 웹캠으로 연결해요. 새 창으로 열려요.</p></div>
+      <div class="page"><div class="cams">
+        ${[a, b].map(c => `<a class="camc press" href="${c.u}" target="_blank" rel="noopener"><span class="lv">LIVE</span>${img3('webcam').replace('<img', '<img style="position:static;width:52px;height:52px;opacity:1;margin-bottom:auto"')}<b>${c.n}</b><small>공식 카메라</small></a>`).join('')}
+        <a class="camc wide press" href="${all.u}" target="_blank" rel="noopener"><b>${ic('video')} 웹캠 전체 보기</b><small>설천봉 포함 · 리조트 공식</small></a>
+        <a class="camc wide press" href="${MG.SLOPE}" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#0f2443,#1d5fe8)"><b>${ic('mountain-snow')} 슬로프 현황</b><small>리프트·슬로프 운영 · 리조트 공식</small></a>
+      </div><p class="note" style="margin-top:10px">일부 웹캠은 휴대폰에서 열리지 않을 수 있어요(리조트 홈페이지 사정).</p></div>`;
+  };
+
+  /* ================= 곤도라 ================= */
+  V.gondola = el => {
+    const G = MG.GON, t = MG.WX.top, N = MG.LITE.notices, C = MG.LITE.settings || {}, gon = (C['곤도라'] || '').trim(), bad = /중지|멈춤|운휴|중단/.test(gon);
+    const hot = N ? N.items.filter(x => /곤도라|휴장|운휴|중단/.test(x.title)).slice(0, 3) : [];
+    const windy = t && (t.w >= 12 || t.gust >= 15);
+    el.innerHTML = `<div class="page-h">${img3('gondola', 'lead-ic')}<h1>관광곤도라</h1><p>${G.season}</p></div>
+      ${gon ? `<section class="blk" style="background:${bad ? 'var(--red-soft)' : 'var(--amber-soft)'}"><p>${tag('op')}<b>${esc(gon)}</b></p><p class="note" style="margin-top:4px">앱 운영자가 시트에 입력한 안내예요.</p></section>` : ''}
+      <section class="blk"><div class="blk-h"><h2>이용 시간</h2>${tag('off')}</div>
+        <p class="num" style="font-size:34px;font-weight:780;letter-spacing:-.04em">${G.hours.split(' (')[0]}</p><p class="note">하행은 16:30까지 · ${G.note}</p></section>
+      <section class="blk"><div class="blk-h"><h2>요금</h2><small>공식 안내 ${G.checked} 확인</small></div>
+        <div class="rows">${G.fares.map(([k, a, c]) => `<div class="row"><span class="rt"><b>${k}</b></span><span class="rv num">대인 ${MG.won(a)}<br><small style="font-weight:500;color:var(--sub)">소인 ${MG.won(c)}</small></span></div>`).join('')}</div></section>
+      <section class="blk"><div class="blk-h"><h2>설천봉 바람</h2>${tag('live')}</div>
+        <div class="rows"><div class="row">${ic('wind')}<span class="rt"><b>평균 바람</b></span><span class="rv num">${t ? Math.round(t.w) + 'm/s' : '–'}</span></div><div class="row">${ic('tornado')}<span class="rt"><b>돌풍</b></span><span class="rv num">${t ? Math.round(t.gust) + 'm/s' : '–'}</span></div></div>
+        <div class="box ${windy ? 'red' : 'blue'}" style="margin-top:10px">${t ? MG.windNote(t) : '바람 예보를 확인하고 있어요.'} 예보값이라 실제 운행과 다를 수 있어요.</div></section>
+      ${hot.length ? `<section class="blk"><div class="blk-h"><h2>관련 공지</h2></div>${hot.map(x => mrow({ href: x.url, icon: 'megaphone', t: esc(x.title), s: x.date })).join('')}</section>` : ''}
+      <div class="cta">${ext(G.src, `${ic('info')}공식 안내`, 'btn gray')}${ext(G.reserve, `${ic('ticket')}예약하기 (공식)`, 'btn')}</div>`;
+  };
+
+  /* ================= 셔틀 ================= */
+  let stTab = 'town', stDir = 'go';
+  V.shuttle = el => {
+    const s = MG.shuttle(), now = MG.nowMin();
+    const dirInfo = { go: { t: '무주읍 → 리조트', from: '관광안내소 위 P1 주차장 출발 · 약 55분', L: s.town.all.go, nx: s.town.go }, back: { t: '리조트 → 무주읍', from: '만선하우스 · 티롤사거리 · 설천하우스 · 웰컴센터 뒤에서 타요', L: s.town.all.back, nx: s.town.back } }[stDir];
+    const nextAt = dirInfo.nx && dirInfo.nx.at;
+    const town = `<div class="seg" role="tablist" aria-label="방향" style="margin:4px 0 12px">${[['go', '무주읍 → 리조트'], ['back', '리조트 → 무주읍']].map(([k, l]) => `<button role="tab" data-dir="${k}" class="${stDir === k ? 'on' : ''}" aria-selected="${stDir === k}">${l}</button>`).join('')}</div>
+      <div class="shero ${dirInfo.nx ? '' : 'end'}">
+        <p class="lab">${tag('tt')}${dirInfo.t} · 다음 출발</p>
+        <div class="big num">${dirInfo.nx ? `<b>${dirInfo.nx.at}</b><span>${dirInfo.nx.in}분 뒤</span>` : '<b>오늘 운행이 끝났어요</b>'}</div>${dirInfo.nx ? '' : `<p class="from" style="color:var(--blue)">내일 첫차 ${dirInfo.L[0]} (시간표 기준)</p>`}
+        <p class="from">${dirInfo.from}</p>
+        <img src="${I3('shuttle-wide')}" alt="파란색 셔틀버스" width="240" height="120">
+      </div>
+      <section class="blk" style="margin:12px 0 0"><div class="blk-h"><h2>오늘 시간표</h2><small>출발 시각만 공개돼 있어요</small></div>
+        <ol class="tl" style="list-style:none;margin:0">${dirInfo.L.map(x => { const past = MG.mins(x) <= now, nx = x === nextAt; return `<li class="${past ? 'past' : nx ? 'next' : ''}"><b class="num">${x}</b><span>${past ? '출발함' : nx ? '다음 차' : '예정'}</span>${nx ? '<span class="pill">곧 출발</span>' : ''}</li>`; }).join('')}</ol>
+        <p class="note" style="margin-top:6px">정류장별 도착 시각은 공식 자료에 없어서 표시하지 않아요.</p></section>`;
+    const resort = `<div class="box blue" style="margin:4px 0 12px">${s.winter ? '겨울 시즌에 약 15분 간격으로 무료 운행해요.' : '리조트 단지 셔틀은 겨울 시즌에만 운행해요.'}</div>
+      <section class="blk" style="margin:0">${s.routes.map(r => `<div class="route"><div class="rh"><b>${esc(r.n)}</b><span class="pill ${r.live ? 'green' : 'gray'}">${r.live ? '운행 시간' : esc(r.status)}</span></div>
+        <div class="stops">${r.r.split(/\s*(→|↔)\s*/).map(x => x === '→' || x === '↔' ? `<i>${x}</i>` : `<span>${esc(x)}</span>`).join('')}</div>
+        <p class="rm num">${r.s} ~ ${r.e}${r.we ? ' · 주말·공휴일만' : ''}${r.jan ? ' · 1월만' : ''} · 약 15분 간격</p></div>`).join('')}</section>`;
+    el.innerHTML = `<div class="page-h"><h1>셔틀버스</h1><p>${tag('tt')}2026 시즌 공식 안내 기준 시간표예요.</p></div>
+      <div class="page"><div class="seg" role="tablist" aria-label="노선">${[['town', '무주읍 ↔ 리조트'], ['resort', '리조트 단지 셔틀']].map(([k, l]) => `<button role="tab" data-st="${k}" class="${stTab === k ? 'on' : ''}" aria-selected="${stTab === k}">${l}</button>`).join('')}</div>
+      <div style="margin-top:8px">${stTab === 'town' ? town : resort}</div>
+      <p class="note" style="margin-top:12px">${s.note}</p></div>
+      <div class="cta"><a class="btn" href="${MG.tel(s.phone)}">${ic('phone')}셔틀 문의 ${s.phone}</a></div>`;
+    $$('[data-st]', el).forEach(b => b.addEventListener('click', () => { stTab = b.dataset.st; MG.haptic(); MG.rerender(); }));
+    $$('[data-dir]', el).forEach(b => b.addEventListener('click', () => { stDir = b.dataset.dir; MG.haptic(); MG.rerender(); }));
+  };
+
+  /* ================= 주변 탐색 ================= */
+  const NEAR_CATS = () => ['추천', ...MG.ORDER[MG.SEASON], '명소'];
+  let nearCat = '추천', zsel = '전체';
+  V.near = (el, c) => {
+    if (c) { nearCat = c; }
+    const cats = NEAR_CATS(); if (!cats.includes(nearCat)) nearCat = '추천';
+    const head = `<div class="page-h" style="padding-bottom:0"><h1>주변 탐색</h1></div>
+      <div class="page" style="padding-bottom:0"><button class="search" data-go="search">${ic('search')}<span>가게·시설 이름, 종류로 찾기</span></button>
+      <div class="hscroll cats" role="tablist" aria-label="분류">${cats.map(k => `<button role="tab" class="cat ${k === nearCat ? 'on' : ''}" aria-selected="${k === nearCat}" data-nc="${k}">${k === '추천' ? `<img src="${I3('sight')}" alt="" width="44" height="44">` : img3(CAT3[k])}${k === '추천' ? '추천' : k === '명소' ? '주변 명소' : SHORT[k]}${k !== '추천' && k !== '명소' ? `<small class="num">${MG.count(k)}</small>` : ''}</button>`).join('')}</div></div>`;
+    let body = '';
+    if (nearCat === '추천') {
+      const F = MG.favs(), pri = MG.ORDER[MG.SEASON].slice(0, 4), L = MG.list().filter(p => pri.includes(p.b)).slice(0, 8);
+      body = `<section class="sec" style="margin:0;padding-left:var(--pad);padding-right:var(--pad);border:0"><div class="sec-h"><div><h2>${MG.SEASON} 추천</h2><p>사진은 분위기를 위한 AI 연출 이미지예요</p></div></div>
+          <div class="hscroll rail" data-dots>${colOrder().map(c => pcard(c)).join('')}</div><div class="dots" aria-hidden="true"></div></section>
+        <section class="blk"><div class="blk-h"><h2>즐겨찾기</h2><a class="pill gray" data-go="saved">모두 ${F.length}</a></div>${F.length ? `<div class="hscroll rail" style="margin:0 -16px;padding:0 16px">${F.slice(0, 10).map(p => `<a class="chp" data-go="place/${p.i}">${img3(iconOf(p)).replace('<img', '<img style="width:24px;height:24px"')}<span class="pn" style="color:inherit;font-size:14px">${esc(p.n)}</span></a>`).join('')}</div>` : '<p class="note">장소의 하트를 누르면 여기에 모여요.</p>'}</section>
+        <section class="blk"><div class="blk-h"><h2>가까운 곳</h2>${baseBtn()}</div>${placeList(L, 8)}</section>`;
+    } else if (nearCat === '명소') {
+      const L = MG.list({ cat: '놀거리' }), out = L.filter(p => p.r === '리조트 밖'), ins = L.filter(p => p.r === '리조트 안');
+      body = `<div class="page" style="padding-top:0"><div class="hscroll rail">${COLS.filter(c => ['valley', 'trail'].includes(c.id)).map(c => pcard(c, 'sm')).join('')}</div></div>
+        <section class="blk"><div class="blk-h"><h2>리조트 밖 · 계곡과 사찰</h2>${baseBtn()}</div>${placeList(out, 8)}</section>
+        <section class="blk"><div class="blk-h"><h2>리조트 안</h2></div>${placeList(ins, 8)}</section>`;
+    } else {
+      const all = MG.list({ cat: nearCat }), cnt = {}; all.forEach(p => { const z = p.z || '기타'; cnt[z] = (cnt[z] || 0) + 1; });
+      const zr = z => { const i = MG.ZORDER.indexOf(z); return i < 0 ? 99 : i; }, zs = Object.keys(cnt).sort((a, b) => zr(a) - zr(b));
+      if (zsel !== '전체' && !cnt[zsel]) zsel = '전체';
+      const inR = zs.filter(z => zr(z) < 8), outR = zs.filter(z => zr(z) >= 8);
+      const chip = z => `<button class="chp ${zsel === z ? 'on' : ''}" data-z="${esc(z)}">${esc(z)}<span class="num">${cnt[z]}</span></button>`;
+      const L = zsel === '전체' ? all : all.filter(p => (p.z || '기타') === zsel);
+      body = `${nearCat === '주차장' ? `<section class="blk" style="padding:12px 16px">${carMini()}</section>` : ''}
+        <section class="blk"><div class="blk-h"><h2>${esc(nearCat)} <span class="num" style="color:var(--sub);font-weight:600">${all.length}곳</span></h2><a class="chp" data-go="map/${encodeURIComponent(nearCat)}">${ic('map')}지도로 보기</a></div>
+          <div class="chips scroll" style="margin:0 -16px;padding:2px 16px 6px"><button class="chp ${zsel === '전체' ? 'on' : ''}" data-z="전체">가까운 순<span class="num">${all.length}</span></button>${baseBtn()}</div>
+          ${inR.length ? `<p class="zlab">리조트 안</p><div class="chips">${inR.map(chip).join('')}</div>` : ''}${outR.length ? `<p class="zlab">리조트 밖 · 인근</p><div class="chips">${outR.map(chip).join('')}</div>` : ''}
+          <p class="zlab" style="margin-top:14px">${zsel === '전체' ? esc(BASE_LABEL()) + '에서 가까운 순' : esc(zsel) + ' · ' + L.length + '곳'}</p>${placeList(L)}</section>`;
+    }
+    el.innerHTML = head + body;
+    railDots(el);
+    $$('[data-nc]', el).forEach(b => b.addEventListener('click', () => { nearCat = b.dataset.nc; zsel = '전체'; MG.haptic(); MG.go('near/' + encodeURIComponent(nearCat), { replace: true }); }));
+    $$('[data-z]', el).forEach(b => b.addEventListener('click', () => { zsel = b.dataset.z; MG.haptic(); const y = scrollY; MG.rerender(); scrollTo(0, y); }));
+    const on = $('.cat.on', el); on && on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  };
+  V.cat = (el, c) => V.near(el, c);
+  V.nearby = el => V.near(el, '명소');
+  V.col = (el, id) => {
+    const c = COLS.find(x => x.id === id); if (!c) { el.innerHTML = `<div class="empty"><b>묶음을 찾지 못했어요</b></div>`; return; }
+    const L = colList(c);
+    el.innerHTML = `<div class="page"><div class="pcard" style="width:100%;aspect-ratio:16/11"><img src="img/${c.img}.webp" alt=""><span class="ai">AI 연출 이미지</span><span class="tx"><b style="font-size:24px">${c.t}</b><small>${c.s} · ${L.length}곳</small></span></div></div>
+      <section class="blk"><div class="blk-h"><h2>${L.length}곳</h2>${baseBtn()}</div>${placeList(L)}</section>`;
+  };
+
+  /* ================= 장소 상세 ================= */
+  V.place = (el, id) => {
+    const p = MG.byId(id); if (!p) { el.innerHTML = `<div class="empty">${img3('map')}<b>장소를 찾지 못했어요</b>데이터가 바뀌었을 수 있어요<br><a class="btn" data-go="search">검색하기</a></div>`; return; }
+    MG.seen(p); const k = MG.km(p), on = MG.isFav(p);
+    const near = p.la != null ? MG.P.filter(x => x !== p && x.la != null && x.y).map(x => [x, MG.kmTo(x.la, x.lo, [p.la, p.lo])]).filter(([, d]) => d < 0.6).sort((a, b) => a[1] - b[1]).slice(0, 6) : [];
+    el.innerHTML = `${p.la != null ? `<div class="pmap" id="pm" aria-label="지도"></div>` : `<div style="height:24px"></div>`}
+      <article class="phead"><p class="cat5">${img3(iconOf(p))}${esc(p.b)} · ${esc(p.s || p.k)}</p>
+        <h1 class="pn">${esc(p.n)}</h1>
+        <p class="dist num">${k != null ? `${esc(BASE_LABEL())}에서 ${MG.fmtKm(k)} · ${MG.walk(k)}` : '정확한 위치를 확인하고 있어요'}</p>
+        <div class="pacts">
+          ${p.la != null ? `<a class="pri" href="${MG.navUrl(p)}" target="_blank" rel="noopener">${ic('navigation')}길찾기</a>` : `<span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;border-radius:18px;background:var(--band);font-size:12px;color:var(--sub)">${ic('map-pin-off')}위치 확인중</span>`}
+          ${p.t ? `<a href="${MG.tel(MG.telOf(p.t) || p.t)}">${ic('phone')}전화</a>` : `<span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;border-radius:18px;background:var(--band);font-size:12px;color:var(--sub)">${ic('phone-off')}번호 없음</span>`}
+          <button class="${on ? 'on' : ''}" data-fav="${p.i}" aria-pressed="${on}">${ic('heart')}저장</button>
+          ${p.la != null ? `<a href="${MG.mapUrl(p)}" target="_blank" rel="noopener">${ic('map')}카카오맵</a>` : `<button data-share>${ic('share-2')}공유</button>`}
+        </div></article>
+      <section class="blk" style="margin-top:0;border-radius:0;box-shadow:none;padding-top:4px"><dl class="dl">
+        ${p.h ? `<div><dt>영업시간</dt><dd>${esc(p.h).replace(/\n/g, '<br>')}</dd></div>` : ''}${p.t ? `<div><dt>전화</dt><dd class="num">${esc(p.t)}</dd></div>` : ''}
+        ${p.a ? `<div><dt>주소</dt><dd>${esc(p.a)}</dd></div>` : ''}<div><dt>위치</dt><dd>${esc(p.r)}${p.z ? ' · ' + esc(p.z) : ''}</dd></div>
+        ${p.q && p.q !== '정확' ? `<div><dt>위치 정보</dt><dd>${p.q === '확인 필요' ? '위치 확인중' : p.q === '건물 기준' ? '건물 기준 위치' : esc(p.q)}</dd></div>` : ''}</dl>
+        <p class="note" style="margin-top:10px">영업시간·요금은 바뀔 수 있어요. 방문 전 전화로 확인해 주세요.</p></section>
+      ${near.length ? `<section class="blk"><div class="blk-h"><h2>이 근처</h2><small>600m 안</small></div><div class="plist">${near.map(([x]) => placeRow(x)).join('')}</div></section>` : ''}
+      <div style="height:8px"></div>`;
+    if (p.la != null) MG.map($('#pm', el), [p], { center: [p.la, p.lo], zoom: 16, pin: () => pinSvg(p, true) }).catch(() => { const m = $('#pm', el); if (m) m.innerHTML = `<div class="empty" style="padding:60px 20px">지도를 불러오지 못했어요</div>`; });
+    const sh = $('[data-share]', el); sh && sh.addEventListener('click', () => { const d = { title: p.n, text: p.n + (p.a ? ' · ' + p.a : ''), url: location.href }; navigator.share ? navigator.share(d).catch(() => {}) : (navigator.clipboard && navigator.clipboard.writeText(location.href), MG.toast('주소를 복사했어요')); });
+  };
+  const pinSvg = (p, on) => `<svg class="p ${on ? 'on' : ''}" viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C9 31 2 25 2 16.5A15 15 0 0 1 32 16.5C32 25 25 31 17 41Z" fill="${on ? '#1d5fe8' : '#0f2443'}" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16" r="6" fill="#fff"/></svg>`;
+
+  /* ================= 지도 ================= */
+  let mapCat = null, mapList = false;
+  V.map = (el, c) => {
+    const cats = MG.ORDER[MG.SEASON]; if (c && cats.includes(c)) mapCat = c; mapCat = mapCat || cats[0];
+    const L = MG.list({ cat: mapCat }).filter(p => p.la != null);
+    el.innerHTML = `<div class="mapv"><div id="mapEl" role="region" aria-label="${esc(mapCat)} 지도"></div>
+      <div class="mapbar"><div class="chips scroll">${cats.map(k => `<button class="chp ${k === mapCat ? 'on' : ''}" data-mc="${k}">${img3(CAT3[k]).replace('<img', '<img style="width:22px;height:22px"')}${SHORT[k]}</button>`).join('')}</div></div>
+      <div class="mapfab"><button data-me aria-label="내 위치">${ic('locate-fixed')}</button><button data-ml aria-label="${mapList ? '지도 보기' : '목록 보기'}">${ic(mapList ? 'map' : 'list')}</button></div>
+      <div class="hscroll mapcards" id="mcs">${L.map((p, i) => `<a class="mcard ${i ? '' : 'on'}" data-go="place/${p.i}" data-mi="${p.i}"><span class="th">${img3(iconOf(p))}</span><span class="mt"><b class="pn">${esc(p.n)}</b><small>${esc(p.s || p.k)}</small><small class="num" style="color:var(--blue);font-weight:650">${MG.fmtKm(MG.km(p))} · ${MG.walk(MG.km(p))}</small></span></a>`).join('')}</div>
+      ${mapList ? `<div class="maplist"><p class="zlab">${esc(mapCat)} · ${L.length}곳 · ${esc(BASE_LABEL())}에서 가까운 순</p>${placeList(MG.list({ cat: mapCat }))}</div>` : ''}</div>`;
+    let M = null, cur = L[0] && L[0].i;
+    const mark = id => { if (!M) return; Object.entries(M._marks).forEach(([k, mk]) => { const p = MG.byId(k); mk.setIcon(window.L.divIcon({ className: 'pin5', html: pinSvg(p, k === id), iconSize: [34, 42], iconAnchor: [17, 40] })); mk.setZIndexOffset(k === id ? 1000 : 0); }); };
+    MG.map($('#mapEl', el), L, { pin: p => pinSvg(p, p.i === cur), onPick: p => { cur = p.i; mark(cur); const c = $(`[data-mi="${p.i}"]`, el); if (c) { c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: MG.reduce.matches ? 'auto' : 'smooth' }); $$('.mcard', el).forEach(x => x.classList.toggle('on', x === c)); } } })
+      .then(m => { M = m; }).catch(() => { $('#mapEl', el).innerHTML = `<div class="empty" style="padding-top:120px">${img3('map')}<b>지도를 불러오지 못했어요</b>인터넷 연결을 확인해 주세요</div>`; });
+    const mcs = $('#mcs', el); let tm = 0;
+    mcs.addEventListener('scroll', () => { clearTimeout(tm); tm = setTimeout(() => { const r = mcs.getBoundingClientRect(), mid = r.left + r.width / 2; let best = null, bd = 1e9; $$('.mcard', mcs).forEach(c => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = c; } });
+      if (best && best.dataset.mi !== cur) { cur = best.dataset.mi; $$('.mcard', mcs).forEach(x => x.classList.toggle('on', x === best)); mark(cur); const p = MG.byId(cur); M && M.panTo([p.la, p.lo], { animate: !MG.reduce.matches }); } }, 120); }, { passive: true });
+    $$('[data-mc]', el).forEach(b => b.addEventListener('click', () => { mapCat = b.dataset.mc; MG.haptic(); MG.go('map/' + encodeURIComponent(mapCat), { replace: true }); }));
+    $('[data-ml]', el).addEventListener('click', () => { mapList = !mapList; MG.rerender(); });
+    $('[data-me]', el).addEventListener('click', async () => { try { MG.toast('위치를 찾는 중…'); const me = await MG.locate(); M && M.setView(me, 15); window.L && M && window.L.circleMarker(me, { radius: 8, weight: 3, color: '#fff', fillColor: '#1a73e8', fillOpacity: 1 }).addTo(M); } catch (e) { MG.toast(e === 'denied' ? '위치 권한을 허용해 주세요' : '위치를 찾지 못했어요'); } });
+  };
+
+  /* ================= 검색 ================= */
+  V.search = el => {
+    const hist = MG.LS.get('mg_r5_qh', []);
+    el.innerHTML = `<div class="page"><label class="search">${ic('search')}<span class="sr">검색어</span><input id="q" type="search" placeholder="가게·시설 이름 (예: 순두부, 약국)" autocomplete="off" enterkeyhint="search"></label>
+      <div class="chips" style="margin-top:12px" id="qw">${(hist.length ? hist : ['순두부', '약국', '렌탈', '피자', '편의점', '사우나']).map(w => `<button class="chp" data-w="${esc(w)}">${hist.length ? ic('history') : ''}${esc(w)}</button>`).join('')}</div></div><div id="sr"></div>`;
+    const q = $('#q', el), out = $('#sr', el); let tm = 0;
+    const norm = t => String(t).toLowerCase().replace(/\s+/g, '');
+    const run = () => { const v = q.value.trim(); MG.st.lastQ = v; MG.save();
+      if (!v) { const R = MG.recents(); out.innerHTML = R.length ? `<section class="blk"><div class="blk-h"><h2>최근 본 곳</h2></div>${placeList(R, 8)}</section>` : `<div class="empty">${img3('map')}<b>무엇을 찾으세요?</b>장소 ${MG.P.length}곳 전체에서 찾아요</div>`; return; }
+      const w = norm(v), L = MG.P.filter(p => norm(p.n + p.s + p.k + p.b + p.z + p.a).includes(w)).sort((a, b) => (MG.km(a) ?? 99) - (MG.km(b) ?? 99));
+      out.innerHTML = L.length ? `<section class="blk"><div class="blk-h"><h2>'${esc(v)}' <span class="num" style="color:var(--sub);font-weight:600">${L.length}곳</span></h2></div>${placeList(L, 20)}</section>` : `<div class="empty">${img3('map')}<b>'${esc(v)}'에 맞는 곳이 없어요</b>다른 단어로 찾아보세요</div>`;
+      clearTimeout(tm); tm = setTimeout(() => { if (L.length) MG.LS.set('mg_r5_qh', [v, ...hist.filter(x => x !== v)].slice(0, 6)); }, 1500); };
+    q.value = MG.st.lastQ || ''; q.addEventListener('input', run); $$('[data-w]', el).forEach(b => b.addEventListener('click', () => { q.value = b.dataset.w; run(); })); run(); setTimeout(() => q.focus({ preventScroll: true }), 300);
+  };
+
+  /* ================= 즐겨찾기 ================= */
+  V.saved = el => {
+    const F = MG.favs(), R = MG.recents();
+    el.innerHTML = `<div class="page-h"><h1>즐겨찾기</h1><p>이 휴대폰에만 저장돼요.${MG.st.imported ? ' 운영 앱에서 별표한 곳도 가져왔어요.' : ''}</p></div>
+      <section class="blk"><div class="blk-h"><h2>저장한 곳 <span class="num" style="color:var(--sub)">${F.length}</span></h2></div>${F.length ? placeList(F) : `<div class="empty" style="padding:20px">${img3('map')}<b>아직 저장한 곳이 없어요</b>장소의 하트를 눌러 보세요<br><a class="btn sub" data-go="near">주변 탐색하기</a></div>`}</section>
+      ${R.length ? `<section class="blk"><div class="blk-h"><h2>최근 본 곳</h2></div>${placeList(R, 8)}</section>` : ''}`;
+  };
+
+  /* ================= 내 차 · 주차장 ================= */
+  function carMini() {
+    const c = MG.car();
+    return c ? `<a class="mrow" data-go="car" style="border:0">${img3('car').replace('<img', '<img style="width:48px;height:48px"')}<span class="rt"><b>${esc(c.p || '저장한 내 차 위치')}</b><small>${new Date(c.t).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' })} 저장${c.m ? ' · ' + esc(c.m) : ''}</small></span><span class="val">찾기</span>${ic('chevron-right', 'ic chev')}</a>`
+      : `<a class="mrow" data-go="car" style="border:0">${img3('car').replace('<img', '<img style="width:48px;height:48px"')}<span class="rt"><b>주차했다면 위치를 저장하세요</b><small>돌아올 때 길안내를 받을 수 있어요</small></span><span class="val">저장</span>${ic('chevron-right', 'ic chev')}</a>`;
+  }
+  V.parking = el => V.near(el, '주차장');
+  V.car = el => {
+    const c = MG.car();
+    el.innerHTML = c ? `<div class="page-h">${img3('car', 'lead-ic')}<h1>${esc(c.p || '저장한 위치')}</h1><p class="num">${new Date(c.t).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })} 저장${c.acc ? ` · 오차 약 ${c.acc}m` : ''}</p>${c.m ? `<div class="box" style="margin-top:10px">${ic('notebook-pen')} ${esc(c.m)}</div>` : ''}</div>
+        <div class="page"><div class="pmap" id="cm" style="border-radius:22px;overflow:hidden"></div></div>
+        <div class="page" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn gray" id="cs">${ic('locate-fixed')}다시 저장</button><button class="btn gray" id="cd" style="color:var(--red)">${ic('trash-2')}지우기</button></div>
+        <section class="blk"><div class="blk-h"><h2>가까운 주차장</h2></div>${placeList(MG.list({ cat: '주차장' }).sort((a, b) => MG.kmTo(a.la, a.lo, [c.la, c.lo]) - MG.kmTo(b.la, b.lo, [c.la, c.lo])).slice(0, 4), 4)}</section>
+        <div class="cta"><a class="btn" href="${MG.carNav(c)}" target="_blank" rel="noopener">${ic('navigation')}내 차로 길안내</a></div>`
+      : `<div class="page-h">${img3('car', 'lead-ic')}<h1>주차한 곳을<br>저장해 둘까요?</h1><p>차 옆에서 저장하면 돌아올 때 길안내를 받을 수 있어요. 위치는 이 휴대폰에만 저장돼요.</p></div>
+        <div class="page"><label class="search">${ic('notebook-pen')}<span class="sr">메모</span><input id="cmemo" placeholder="메모 (예: B구역 3번째 줄)" maxlength="60"></label></div>
+        <section class="blk"><div class="blk-h"><h2>주차장</h2><a class="chp" data-go="parking">전체 ${MG.count('주차장')}곳</a></div>${placeList(MG.list({ cat: '주차장' }).slice(0, 4), 4)}</section>
+        <div class="cta"><button class="btn" id="cs">${ic('map-pin')}지금 위치를 내 차로 저장</button></div>`;
+    const cs = $('#cs', el); cs.addEventListener('click', async () => { cs.disabled = true; const t0 = cs.innerHTML; cs.textContent = '위치를 찾는 중…';
+      try { await MG.saveCar(($('#cmemo', el) || {}).value || (c && c.m) || ''); MG.toast('저장했어요'); MG.rerender(); } catch (e) { MG.toast(e === 'denied' ? '위치 권한을 허용해 주세요' : '위치를 찾지 못했어요'); cs.disabled = false; cs.innerHTML = t0; } });
+    const cd = $('#cd', el); cd && cd.addEventListener('click', () => { const s = MG.sheet(`<h3>저장한 위치를 지울까요?</h3><p class="note">지우면 되돌릴 수 없어요.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px"><button class="btn gray" data-close>취소</button><button class="btn red" id="cdy">지우기</button></div>`); $('#cdy', s.body).addEventListener('click', () => { MG.delCar(); s.close(); MG.toast('지웠어요'); setTimeout(() => MG.rerender(), 300); }); });
+    if (c) MG.map($('#cm', el), [], { center: [c.la, c.lo], zoom: 17 }).catch(() => {});
+  };
+
+  /* ================= 현장 채팅 (읽기 실제 · 쓰기 이 기기만) ================= */
+  let topic = '전체', chatReply = null;
+  V.chat = el => {
+    MG.chatList(); MG.chatSeen();
+    const all = MG.chatMsgs(topic), C = MG.CHAT, ids = new Set(all.map(m => m.id));
+    const M = all.filter(m => !m.replyTo || !ids.has(m.replyTo)), REP = id => all.filter(r => r.replyTo === id);
+    el.innerHTML = `<div class="topics"><div class="chips scroll" role="tablist" aria-label="주제" style="margin:0;padding:0">${['전체', ...MG.TOPICS].map(t => `<button role="tab" aria-selected="${t === topic}" class="chp ${t === topic ? 'on' : ''}" data-tp="${t}">${t}</button>`).join('')}</div></div>
+      <div class="page" style="padding-top:4px"><div class="box blue" style="font-size:13.5px">${ic('info')} 시안 화면이에요. 글 목록은 실제 현장 채팅을 읽어 오지만, 여기서 쓴 글·신고·차단은 <b>이 휴대폰에서만</b> 보여요. 글은 24시간 뒤 사라져요.</div></div>
+      <div class="msgs" aria-live="polite">${C.state === 'loading' ? Array.from({ length: 4 }, () => '<div class="msg"><span class="av sk"></span><div class="mb" style="width:70%"><div class="sk" style="height:16px;width:40%;margin-bottom:6px"></div><div class="sk" style="height:44px"></div></div></div>').join('')
+        : M.length ? M.map(m => [m, ...REP(m.id)].map((m, k) => `<div class="msg ${m.mine ? 'mine' : ''} ${k ? 'rep' : ''}"><span class="av" aria-hidden="true">${esc((m.nick || '익').slice(0, 1))}</span><div class="mb"><p class="mh"><b>${esc(m.nick || '익명')}</b><span class="pill gray">${esc(m.topic)}</span><span class="num">${MG.ago(m.ts)}</span>${m.demo ? '<span class="pill">이 기기만</span>' : ''}</p>${m.to ? `<p class="mto">${ic('reply')}${esc(m.to)} 님에게</p>` : ''}<div class="bub">${esc(m.text)}</div>${k ? '' : `<button class="rpb" data-reply="${esc(m.id)}" data-rnick="${esc(m.nick || '익명')}">${ic('reply')}답글${REP(m.id).length ? ' ' + REP(m.id).length : ''}</button>`}</div><button class="more" data-mid="${esc(m.id)}" data-uid="${esc(m.uid)}" data-mine="${m.mine ? 1 : ''}" aria-label="글 메뉴">${ic('ellipsis-vertical')}</button></div>`).join('')).join('')
+        : C.state === 'fail' ? `<div class="empty">${img3('chat')}<b>채팅을 불러오지 못했어요</b>인터넷 연결을 확인해 주세요<br><button class="btn" data-retry="chat">${ic('rotate-ccw')}다시 시도</button></div>` : `<div class="empty">${img3('chat')}<b>${topic === '전체' ? '아직 올라온 글이 없어요' : topic + ' 이야기가 아직 없어요'}</b>지금 현장 상황을 처음으로 물어보세요</div>`}</div>
+      ${chatReply ? `<div class="rbar">${ic('reply')}<span><b>${esc(chatReply.nick)}</b> 님에게 답글</span><button type="button" id="rcx" aria-label="답글 취소">${ic('x')}</button></div>` : ''}<form class="cmp" id="cmp"><label class="sr" for="tp">주제</label><select id="tp">${MG.TOPICS.map(t => `<option ${t === (topic === '전체' ? '기타' : topic) ? 'selected' : ''}>${t}</option>`).join('')}</select><label class="sr" for="ct">메시지</label><input id="ct" maxlength="200" placeholder="현장 상황을 물어보세요" autocomplete="off" enterkeyhint="send"><button aria-label="보내기">${ic('send')}</button></form>`;
+    $$('[data-tp]', el).forEach(b => b.addEventListener('click', () => { topic = b.dataset.tp; MG.haptic(); MG.rerender(); }));
+    $('#cmp', el).addEventListener('submit', e => { e.preventDefault(); const v = $('#ct', el).value.trim(); if (!v) return;
+      const L = MG.LS.get('mg_r5_chat', {}); const post = () => { const r = chatReply; chatReply = null; MG.chatPost(v, $('#tp', el).value, undefined, r); setTimeout(() => scrollTo(0, document.body.scrollHeight), 60); };
+      if (L.nick && L.agreed) return post();
+      const s = MG.sheet(`<h3>현장 채팅 이용 약속</h3><div class="box" style="font-size:14px">· 현장 상황(주차·곤도라·셔틀 등)을 나눠요<br>· 개인정보·욕설·광고는 올리지 않아요<br>· 글은 24시간 뒤 사라지고, 신고가 쌓이면 숨겨져요</div>
+        <label class="search" style="margin-top:12px">${ic('user')}<span class="sr">닉네임</span><input id="nk" maxlength="10" placeholder="닉네임 (2~10자)" value="${esc(L.nick || '')}"></label>
+        <label style="display:flex;gap:10px;align-items:center;margin-top:12px;min-height:44px"><input type="checkbox" id="ag" style="width:22px;height:22px"> 위 약속에 동의해요</label>
+        <button class="btn block" id="okc" style="margin-top:12px">동의하고 올리기</button><p class="note" style="margin-top:8px">시안이라 운영 서버로 보내지 않아요.</p>`);
+      $('#okc', s.body).addEventListener('click', () => { const nk = $('#nk', s.body).value.trim(); if (nk.length < 2) return MG.toast('닉네임을 2자 이상 써 주세요'); if (!$('#ag', s.body).checked) return MG.toast('약속에 동의해 주세요');
+        const L2 = MG.LS.get('mg_r5_chat', {}); L2.nick = nk; L2.agreed = true; MG.LS.set('mg_r5_chat', Object.assign({ mine: [], hidden: [], blocked: [] }, L2)); s.close(); setTimeout(post, 320); });
+    });
+    $$('[data-reply]', el).forEach(b => b.addEventListener('click', () => { chatReply = { id: b.dataset.reply, nick: b.dataset.rnick }; MG.rerender(); setTimeout(() => { const i = $('#ct'); i && i.focus(); }, 50); }));
+    const rcx = $('#rcx', el); rcx && rcx.addEventListener('click', () => { chatReply = null; MG.rerender(); });
+    $$('[data-mid]', el).forEach(b => b.addEventListener('click', () => {
+      const s = MG.sheet(`<h3>글 메뉴</h3><div class="rows">${b.dataset.mine ? `<button class="mrow" data-a="del" style="width:100%;text-align:left">${ic('trash-2')}<span class="rt"><b>내 글 지우기</b></span></button>`
+        : `<button class="mrow" data-a="hide" style="width:100%;text-align:left">${ic('flag')}<span class="rt"><b>신고하고 숨기기</b><small>욕설·광고·개인정보·거짓 정보</small></span></button><button class="mrow" data-a="block" style="width:100%;text-align:left">${ic('user-x')}<span class="rt"><b>이 사람 글 모두 숨기기</b><small>이 휴대폰에서만</small></span></button>`}</div><button class="btn gray block" data-close style="margin-top:8px">닫기</button>`);
+      s.body.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (!a) return;
+        if (a.dataset.a === 'hide') { // 신고 사유 고르기(운영과 같은 6가지) — 시안이라 서버로 보내지 않고 이 기기에서 숨김
+          $('.rows', s.body).innerHTML = `<p class="note" style="margin-bottom:6px">신고 사유를 골라 주세요</p>${MG.REASONS.map(r => `<button class="mrow" data-rs="${r}" style="width:100%;text-align:left">${ic('flag')}<span class="rt"><b>${r}</b></span></button>`).join('')}`; return; }
+        a.dataset.a === 'block' ? MG.chatBlock(b.dataset.uid) : MG.chatHide(b.dataset.mid); s.close(); MG.toast('처리했어요'); });
+      s.body.addEventListener('click', e => { const r = e.target.closest('[data-rs]'); if (!r) return; MG.chatHide(b.dataset.mid); s.close(); MG.toast(`'${r.dataset.rs}'(으)로 신고하고 숨겼어요`); });
+    }));
+  };
+
+  /* ================= 공지 ================= */
+  V.notices = el => {
+    const L = MG.LITE, s = L.settings || {};
+    el.innerHTML = `<div class="page-h"><h1>공지사항</h1><p>리조트 홈페이지 공지를 자동으로 확인해요.</p></div>
+      ${s['공지'] ? `<section class="blk" style="background:var(--amber-soft)">${tag('op')}<p style="margin-top:6px;font-weight:650">${esc(s['공지'])}</p></section>` : ''}
+      <section class="blk"><div class="blk-h"><h2>리조트 공식 공지</h2>${L.notices ? `<small class="num">${new Date(L.notices.checked).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })} 확인</small>` : ''}</div>
+        ${L.notices ? L.notices.items.map(x => mrow({ href: x.url, icon: 'megaphone', t: esc(x.title), s: x.date })).join('') : L.state === 'fail' ? `<div class="empty" style="padding:20px">${img3('notice')}<b>공지를 불러오지 못했어요</b><button class="btn" data-retry="lite">${ic('rotate-ccw')}다시 시도</button></div>` : Array.from({ length: 4 }, () => '<div class="sk" style="height:52px;margin:8px 0"></div>').join('')}
+        <div style="margin-top:12px">${ext(MG.GON.notices, `${ic('arrow-up-right')}리조트 공지 전체 보기`)}</div></section>`;
+  };
+
+  /* ================= 긴급 ================= */
+  V.sos = el => {
+    const [first, ...rest] = MG.SOS;
+    el.innerHTML = `<a class="sos1 press" href="${MG.tel(first[2])}">${img3('sos')}<span><b>119 응급</b><small>누르면 바로 전화해요</small></span>${ic('phone')}</a>
+      <section class="blk"><div class="rows">${rest.map(([i, n, t]) => `<a class="row" href="${MG.tel(t)}">${ic(i)}<span class="rt"><b>${n}</b><small class="num">${t}</small></span><span class="callbtn ${i === 'heart-pulse' || i === 'shield-plus' ? 'red' : ''}">전화</span></a>`).join('')}</div></section>
+      <section class="blk" style="background:var(--amber-soft)"><b>아이를 잃어버렸다면</b><p style="margin-top:4px;font-size:14.5px">가까운 매표소나 하우스 안내데스크, 패트롤에 바로 알려주세요.</p><a class="btn sub block" data-go="kids" style="margin-top:10px">미아 예방 안내 보기</a></section>
+      <section class="blk"><div class="blk-h"><h2>가까운 약국·병원</h2><small>${esc(BASE_LABEL())} 기준</small></div>${placeList(MG.medNear(8), 8)}</section>`;
+  };
+
+  /* ================= 귀가·교통 ================= */
+  V.transport = el => {
+    const t = MG.transport();
+    el.innerHTML = `<div class="page-h">${img3('taxi', 'lead-ic')}<h1>귀가·교통</h1><p>택시·대리운전·버스·기차를 한곳에.</p></div>
+      <section class="blk"><div class="blk-h"><h2>부르기</h2>${t.calls.length ? tag('op') : ''}</div><div class="rows">
+        ${t.calls.map(c => `<a class="row" href="${MG.tel(c.t)}">${ic(c.kind === '택시' ? 'car-taxi-front' : 'car-front')}<span class="rt"><b>${esc(c.n)}</b><small class="num">${c.kind} · ${c.t}</small></span><span class="callbtn">전화</span></a>`).join('')}
+        <a class="row" href="${t.kakaoT}" target="_blank" rel="noopener">${ic('smartphone')}<span class="rt"><b>카카오T</b><small>${t.driverInApp ? '택시·대리운전 모두 앱에서' : '위치 설명이 필요 없어요'}</small></span>${ic('arrow-up-right', 'ic chev')}</a></div>
+        <div class="box warn" style="margin-top:10px">리조트 안은 택시가 적어 오래 걸릴 수 있어요. 늦은 밤에는 미리 부르세요.</div></section>
+      <section class="blk"><div class="blk-h"><h2>버스·기차</h2></div><div class="rows">${t.stations.map(s => `<a class="row" href="${s.nav}" target="_blank" rel="noopener">${ic(s.n.includes('역') ? 'train-front' : 'bus')}<span class="rt"><b>${esc(s.n)}</b><small>${esc(s.d)}${s.t ? ' · ' + s.t : ''}</small></span><span class="callbtn">길안내</span></a>`).join('')}</div>
+        <div style="display:grid;gap:8px;margin-top:12px">${ext(t.bus, `${ic('ticket')}시외버스 시간표·예매`)}<a class="btn sub block" data-go="shuttle">${ic('bus')}무주읍 무료 셔틀</a></div></section>`;
+  };
+
+  /* ================= 아이와 함께 ================= */
+  V.kids = el => {
+    const K = MG.kids();
+    el.innerHTML = `<div class="page-h">${img3('kids', 'lead-ic')}<h1>아이와 함께</h1><p>${MG.SEASON === '겨울' ? '겨울 놀거리부터' : '이번 계절 놀거리부터'} 보여드려요.</p></div>
+      ${K.sections.map(s => `<section class="blk"><div class="blk-h"><h2>${s.title}</h2></div><div class="plist">${s.items.map(({ p, info }) => `<div class="pl"><a class="pla" data-go="place/${p.i}"><span class="th">${img3(iconOf(p))}</span><span class="pt"><b class="pn">${esc(p.n)}</b><small style="white-space:normal">${esc(info)}</small></span></a></div>`).join('')}</div></section>`).join('')}
+      <section class="blk"><div class="blk-h"><h2>미아 예방</h2></div><ol style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px">${K.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>
+      <section class="blk"><div class="box warn">${K.note}</div></section>`;
+  };
+
+  /* ================= 전체 ================= */
+  V.all = el => {
+    const g = (h, items) => `<section class="blk"><div class="blk-h"><h2>${h}</h2></div><div class="allgrid">${items.map(([go, i, t]) => `<a data-go="${go}">${img3(i)}${t}</a>`).join('')}</div></section>`;
+    el.innerHTML = `<div class="page-h"><h1>전체</h1><p>무주 현장가이드의 모든 기능이에요.</p></div>
+      ${g('리조트', [['weather', 'weather', '날씨'], ['gondola', 'gondola', '곤도라'], ['shuttle', 'shuttle', '셔틀버스'], ['slopes', 'slope', '슬로프'], ['webcams', 'webcam', '웹캠'], ['notices', 'notice', '공지사항']])}
+      ${g('찾기', [['search', 'map', '검색'], ['near', 'sight', '주변 탐색'], ['near/먹거리', 'food', '먹거리'], ['near/카페', 'cafe', '카페'], ['near/숙소·체크인', 'stay', '숙소·체크인'], ['near/렌탈샵', 'rental', '렌탈샵'], ['near/편의점·마트', 'store', '편의점·마트'], ['near/생활편의', 'aid', '생활편의'], ['nearby', 'sight', '주변 명소'], ['near/놀거리', 'play', '놀거리'], ['near/골프', 'golf', '골프'], ['map', 'map', '지도']])}
+      ${g('현장 도움', [['car', 'car', '내 차 위치'], ['parking', 'parking', '주차장'], ['transport', 'taxi', '귀가·교통'], ['kids', 'kids', '아이와 함께'], ['chat', 'chat', '현장 채팅'], ['sos', 'sos', '긴급 연락']])}
+      <section class="blk"><div class="blk-h"><h2>설정</h2></div>
+        <a class="mrow" data-go="saved">${ic('heart')}<span class="rt"><b>즐겨찾기·최근 본 곳</b></span><span class="val num">${MG.favs().length}</span>${ic('chevron-right', 'ic chev')}</a>
+        <button class="mrow" data-sheet="lang" style="width:100%;text-align:left">${ic('globe')}<span class="rt"><b>언어</b></span><span class="val">${{ ko: '한국어', en: 'English', zh: '中文' }[MG.LANG]}</span>${ic('chevron-right', 'ic chev')}</button>
+        <a class="mrow" data-go="settings">${ic('image')}<span class="rt"><b>계절·배경</b></span><span class="val">${MG.SEASON}${MG.prefs.season === 'auto' && MG.prefs.bg === 'auto' ? ' · 자동' : ''}</span>${ic('chevron-right', 'ic chev')}</a>
+        <button class="mrow" data-basepick style="width:100%;text-align:left">${ic('locate-fixed')}<span class="rt"><b>거리 기준</b></span><span class="val">${esc(BASE_LABEL())}</span>${ic('chevron-right', 'ic chev')}</button>
+        <a class="mrow" data-go="about">${ic('info')}<span class="rt"><b>이 시안에 대해</b><small>데이터 출처·AI 이미지 안내</small></span>${ic('chevron-right', 'ic chev')}</a></section>
+      <p class="note" style="padding:4px 24px 12px">리조트와 관계없는 비공식 안내예요.</p>`;
+  };
+  V.settings = el => {
+    el.innerHTML = `<div class="page-h"><h1>언어·계절·배경</h1><p>선택한 값은 이 휴대폰에 저장돼요.</p></div>
+      <section class="blk"><div class="blk-h"><h2>언어</h2></div><div class="opt">${[['ko', '한국어'], ['en', 'English'], ['zh', '中文']].map(([k, l]) => `<button data-l="${k}" class="${MG.LANG === k ? 'on' : ''}" aria-pressed="${MG.LANG === k}">${l}</button>`).join('')}</div></section>
+      <section class="blk" id="spn">${seasonPanel()}</section>
+      <section class="blk"><div class="blk-h"><h2>거리 기준</h2></div>${baseBtn()}</section>`;
+    $$('[data-l]', el).forEach(b => b.addEventListener('click', () => MG.setLang(b.dataset.l)));
+    bindSeason($('#spn', el), () => { $('#spn', el).innerHTML = seasonPanel(); });
+  };
+  V.about = el => {
+    el.innerHTML = `<div class="page-h"><h1>R5 최종 후보 시안</h1><p>운영 앱의 기능·데이터·배경을 그대로 두고 화면만 새로 설계한 비교용 시안이에요.</p></div>
+      <section class="blk"><div class="rows">${[['database', `장소 ${MG.P.length}곳은 운영 무주가이드와 같은 데이터예요 (${MG.DATA.source === 'sheet' ? '시트에서 방금 갱신' : '기본 파일'}).`], ['cloud-sun', '날씨는 Open-Meteo 예보, 공지는 리조트 홈페이지 자동 확인 값이에요.'], ['mountain-snow', '슬로프·리프트 현황은 실시간 데이터가 없어서 공식 화면으로 연결해요.'], ['image', '배경 사진은 운영 앱 원본(AI 분위기 이미지)이에요. 추천 묶음 사진도 AI 연출 이미지예요.'], ['shapes', '입체 아이콘은 이 시안을 위해 SVG로 직접 그렸어요.'], ['message-circle', '채팅에서 쓴 글은 운영 서버로 보내지 않아요.'], ['shield-check', '즐겨찾기·내 차는 운영 앱 저장값을 읽어 오되, 시안에서 바꾼 값은 운영 앱에 영향을 주지 않아요.']].map(([i, t]) => `<div class="row">${ic(i)}<span class="rt"><small style="font-size:14.5px;color:var(--ink)">${t}</small></span></div>`).join('')}</div>
+      <a class="btn gray block" href="../" style="margin-top:12px">${ic('layout-grid')}시안 비교 화면으로</a></section>`;
+  };
+
+  /* ---------- 화면 이동 후 ---------- */
+  const hdr = $('#hdr'), totop = $('#totop');
+  function after(rt) {
+    const n = rt.name;
+    $('#htitle').textContent = n === 'place' ? '' : n === 'cat' || (n === 'near' && rt.args[0] && rt.args[0] !== '추천') ? (rt.args[0] === '명소' ? '주변 명소' : rt.args[0]) : n === 'col' ? (COLS.find(c => c.id === rt.args[0]) || {}).t || '추천' : TITLE[n] ?? '';
+    $$('.nav a').forEach(a => { const on = a.dataset.tab === (TABS.includes(n) ? n : TABOF[n] || 'home'); a.classList.toggle('on', on); a.setAttribute('aria-current', on ? 'page' : 'false'); });
+    const P = n === 'place' && MG.byId(rt.args[0]);
+    document.title = (P ? P.n : n === 'home' ? '무주 현장가이드' : ($('#htitle').textContent || '무주 현장가이드')) + ' · R5 시안';
+    onScroll();
+  }
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { ticking = false; const r = MG.route, y = scrollY;
+      const heroH = ($('.hero') || {}).offsetHeight || 0;
+      hdr.classList.toggle('solid', !r || r.name !== 'home' || y > heroH - 90);
+      const big = $('#view .page-h h1');
+      $('#htitle').style.opacity = r && r.name === 'place' ? (y > 200 ? 1 : 0) : big ? (y > big.offsetTop + 20 ? 1 : 0) : 1; // 큰 제목이 보이는 동안은 위 제목 숨김
+      if (r && r.name === 'place' && y > 200) { const p = MG.byId(r.args[0]); if (p) $('#htitle').textContent = p.n; }
+      totop.classList.toggle('show', y > 900 && (!r || r.name !== 'map'));
+      const bg = $('#heroBg'); if (bg && !MG.reduce.matches && y < heroH) bg.style.transform = `translate3d(0,${y * 0.3}px,0)`; });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  totop.addEventListener('click', () => scrollTo({ top: 0, behavior: MG.reduce.matches ? 'auto' : 'smooth' }));
+  const live = { wx: ['home', 'weather', 'gondola'], lite: ['home', 'notices', 'gondola', 'transport'], chat: ['chat'], data: ['home', 'near', 'cat', 'search', 'about'], fav: ['saved'], car: ['car'] };
+  Object.entries(live).forEach(([ev, views]) => MG.on(ev, () => { const r = MG.route; if (!r || !views.includes(r.name)) return; if (ev === 'wx' && r.name === 'home' && MG.prefs.bg === 'auto') { const b = bgFor(), cur = $('#heroBg'); if (cur && cur.getAttribute('src') !== b.src) return swapHero(); } const y = scrollY; MG.rerender(); requestAnimationFrame(() => scrollTo(0, y)); }));
+  const badge = () => { const n = MG.chatUnread(), a = $('.nav [data-tab=chat] .ni'); let d = a.querySelector('.nb'); if (!n || (MG.route && MG.route.name === 'chat')) { d && d.remove(); return; } if (!d) { d = document.createElement('span'); d.className = 'nb'; a.appendChild(d); } d.textContent = n > 99 ? '99+' : n; a.parentElement.setAttribute('aria-label', `채팅, 새 글 ${n}개`); };
+  MG.on('chat', badge); MG.on('chatseen', badge);
+  const net = () => { $('#netbar').hidden = navigator.onLine; }; MG.on('net', net); net();
+
+  MG.ready.then(() => {
+    MG.start({ root: '#view', views: V, onAfter: after });
+    MG.weather(); MG.lite(); MG.refreshFromSheet(); MG.chatList(); // 채팅은 읽기만(안 읽은 글 수 표시용)
+    const sp = $('#splash'); if (sessionStorage.getItem('r5s') || MG.reduce.matches) sp.remove(); else { sessionStorage.setItem('r5s', 1); setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 460); }, 700); }
+  }).catch(() => { $('#view').innerHTML = `<div class="empty" style="padding-top:120px">${img3('map')}<b>장소 정보를 불러오지 못했어요</b>인터넷 연결을 확인하고 새로고침해 주세요<br><button class="btn" onclick="location.reload()">새로고침</button></div>`; const sp = $('#splash'); sp && sp.remove(); });
+})();
