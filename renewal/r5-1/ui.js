@@ -120,7 +120,7 @@
         ${gonBad ? `<a class="nalert" data-go="gondola">${ic('triangle-alert')}<span><b>관광곤도라 · ${esc(gon)}</b><small>${tag('op')}운영자가 입력한 안내</small></span>${ic('chevron-right', 'ic chev')}</a>` : ''}
         <a class="spot ${nx || nb ? '' : 'end'}" data-go="shuttle">
           <span class="sp-t"><span class="sp-k">${tag('tt')}무주읍 셔틀 · ${nx ? '무주읍 → 리조트' : nb ? '리조트 → 무주읍' : '오늘'}</span>
-            ${nx || nb ? `<b class="num">${(nx || nb).at}<em>출발 예정</em></b><small class="num">${(nx || nb).in}분 뒤 · 시간표 기준, 실제 위치는 알 수 없어요</small>`
+            ${nx || nb ? `<b class="num">${(nx || nb).at}<em>출발 예정</em></b><small class="num">${(nx || nb).in >= 90 ? `${Math.floor((nx || nb).in / 60)}시간 ${(nx || nb).in % 60}분 뒤` : `${(nx || nb).in}분 뒤`} · 시간표 기준 (실시간 위치 아님)</small>`
               : `<b>오늘 운행 끝</b><small class="num">내일 첫차 ${sh.town.all.go[0]} (시간표 기준)</small>`}</span>
           ${img3('shuttle', 'sp-i')}
         </a>
