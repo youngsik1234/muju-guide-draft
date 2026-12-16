@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="무주 현장가이드 R5.1 시안 (비공식, 비교용)">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230f2443%22/><path d=%22M12 27 21 12l9 15z%22 fill=%22%235b8cff%22/><path d=%22M2 27 13 8l11 19z%22 fill=%22%23fff%22/></svg>">
+<title>무주 현장가이드 · R5.1 시안</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('theme'),p=JSON.parse(localStorage.getItem('mg_r5_prefs')||'{}').bg,d=new Date(Date.now()+324e5),m=d.getUTCHours()*60+d.getUTCMinutes(),n=q?q==='night':p==='night'?true:p==='day'?false:(m<400||m>1080);document.documentElement.dataset.theme=n?'night':'day'}catch(e){}})()</script>
+<link rel="stylesheet" href="base5.css?v=1217001328">
+<link rel="stylesheet" href="app.css?v=1217001328">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><path d="M12 27 21.2 12 30.5 27z" fill="#5b8cff"/><path d="M1.5 27 13 7.5 24.5 27z" fill="currentColor"/><path d="M9.3 13.8 13 7.5l3.7 6.3-2-1.3-1.7 2.2-1.7-2.2z" fill="#9cc0ff"/><circle cx="26" cy="7" r="2.6" fill="#e2bd7c"/></symbol></svg>
+<div id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-mark"><use href="#mark"/></svg><b>무주 현장가이드</b><i>Muju Deogyusan</i></div></div>
+<div class="app">
+  <a class="skip" href="#view">본문으로 건너뛰기</a>
+  <header class="hdr" id="hdr">
+    <button class="hb back" data-back aria-label="뒤로"><svg class="ic"><use href="icons.svg#chevron-left"/></svg></button>
+    <a class="brand" data-go="home" title="홈으로"><svg class="mk"><use href="#mark"/></svg><span><span class="bn"><b>무주 현장가이드</b><em class="unof">비공식</em></span><i>Muju Deogyusan Resort</i></span></a>
+    <b class="htitle" id="htitle"></b>
+    <span class="hsp"></span>
+    <button class="hb" data-go="search" aria-label="검색"><svg class="ic"><use href="icons.svg#search"/></svg></button>
+    <button class="hb sos" data-go="sos" aria-label="긴급 연락"><svg class="ic"><use href="icons.svg#siren"/></svg></button>
+  </header>
+  <div class="netbar" id="netbar" role="status" hidden>인터넷 연결이 끊겼어요. 저장된 정보만 보여요.</div>
+  <main id="view" tabindex="-1"></main>
+  <nav class="nav" aria-label="주요 메뉴">
+    <a data-go="home" data-tab="home"><span class="ni"><svg class="ic"><use href="icons.svg#house"/></svg></span><span>홈</span></a>
+    <a data-go="near" data-tab="near"><span class="ni"><svg class="ic"><use href="icons.svg#compass"/></svg></span><span>주변</span></a>
+    <a data-go="map" data-tab="map"><span class="ni"><svg class="ic"><use href="icons.svg#map"/></svg></span><span>지도</span></a>
+    <a data-go="chat" data-tab="chat"><span class="ni"><svg class="ic"><use href="icons.svg#message-circle"/></svg></span><span>채팅</span></a>
+    <a data-go="all" data-tab="all"><span class="ni"><svg class="ic"><use href="icons.svg#layout-grid"/></svg></span><span>전체</span></a>
+  </nav>
+  <button class="totop" id="totop" aria-label="맨 위로"><svg class="ic"><use href="icons.svg#arrow-up"/></svg></button>
+</div>
+<script src="core5.js?v=1217001328" data-data="../data/places.json" data-sprite="icons.svg"></script>
+<script src="i18n.js?v=1217001328"></script>
+<script src="ui.js?v=1217001328"></script>
+</body>
+</html>
