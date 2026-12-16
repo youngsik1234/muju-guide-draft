@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="description" content="무주 현장가이드 리뉴얼 디자인 시안 (비공식, 비교용)"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><path d=%22M3 27 13 9l5 8 3-4 8 14z%22 fill=%22%232f5bff%22/></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>R2 스마트 라이프 · 무주 현장가이드 시안</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="../core/base.css?v=1216205557">
+<link rel="stylesheet" href="app.css?v=1216205557">
+</head>
+<body>
+<div id="splash" aria-hidden="true"><img src="../assets/r2_icon_gondola.webp" alt=""><b>무주 현장가이드</b></div>
+<div class="app">
+  <header class="top" id="top">
+    <button class="top-back" data-back aria-label="뒤로"><svg class="ic"><use href="../vendor/lucide.svg#arrow-left"/></svg></button>
+    <b class="top-title" id="topTitle">무주 현장가이드</b>
+    <button data-go="search" aria-label="검색"><svg class="ic"><use href="../vendor/lucide.svg#search"/></svg></button>
+    <button data-go="notices" aria-label="공식 공지"><svg class="ic"><use href="../vendor/lucide.svg#bell"/></svg></button>
+  </header>
+  <main id="view"></main>
+  <nav class="tab" aria-label="주요 메뉴">
+    <a data-go="home" data-tab="home"><svg class="ic"><use href="../vendor/lucide.svg#house"/></svg>홈</a>
+    <a data-go="near" data-tab="near"><svg class="ic"><use href="../vendor/lucide.svg#map-pin"/></svg>주변</a>
+    <a data-go="map" data-tab="map"><svg class="ic"><use href="../vendor/lucide.svg#map"/></svg>지도</a>
+    <a data-go="chat" data-tab="chat"><svg class="ic"><use href="../vendor/lucide.svg#messages-square"/></svg>채팅</a>
+    <a data-go="all" data-tab="all"><svg class="ic"><use href="../vendor/lucide.svg#layout-grid"/></svg>전체</a>
+  </nav>
+</div>
+<script src="../core/core.js?v=1216205557" data-data="../data/places.json" data-sprite="../vendor/lucide.svg"></script>
+<script src="ui.js?v=1216205557"></script>
+</body>
+</html>

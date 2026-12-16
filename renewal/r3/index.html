@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="description" content="무주 현장가이드 리뉴얼 디자인 시안 (비공식, 비교용)"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><path d=%22M3 27 13 9l5 8 3-4 8 14z%22 fill=%22%231e6a50%22/></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>R3 프리미엄 여행 플랫폼 · 무주 현장가이드 시안</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="../core/base.css?v=1216205557">
+<link rel="stylesheet" href="app.css?v=1216205557">
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div class="sp-grid"><i style="background-image:url(../assets/r3_food.webp)"></i><i style="background-image:url(../assets/r3_gondola.webp)"></i><i style="background-image:url(../assets/r3_valley.webp)"></i><i style="background-image:url(../assets/r3_stay.webp)"></i></div><b>무주, 어디로 갈까요</b></div>
+<div class="app">
+  <header class="hd" id="hd">
+    <button class="hd-back" data-back aria-label="뒤로"><svg class="ic"><use href="../vendor/lucide.svg#chevron-left"/></svg></button>
+    <a class="pillsearch" data-go="search"><svg class="ic"><use href="../vendor/lucide.svg#search"/></svg><span><b>어디로 갈까요?</b><small id="pillSub">무주 덕유산 리조트 · 351곳</small></span></a>
+    <button class="hd-round" data-go="map" aria-label="지도로 보기"><svg class="ic"><use href="../vendor/lucide.svg#map"/></svg></button>
+  </header>
+  <div class="cats" id="cats" role="tablist" aria-label="분류"></div>
+  <main id="view"></main>
+  <button class="fab" id="fab" hidden><svg class="ic"><use href="../vendor/lucide.svg#map"/></svg><span>지도</span></button>
+  <nav class="nav" aria-label="주요 메뉴">
+    <a data-go="home" data-tab="home"><svg class="ic"><use href="../vendor/lucide.svg#search"/></svg>둘러보기</a>
+    <a data-go="saved" data-tab="saved"><svg class="ic"><use href="../vendor/lucide.svg#heart"/></svg>저장</a>
+    <a data-go="live" data-tab="live"><svg class="ic"><use href="../vendor/lucide.svg#mountain-snow"/></svg>현장</a>
+    <a data-go="chat" data-tab="chat"><svg class="ic"><use href="../vendor/lucide.svg#message-circle"/></svg>채팅</a>
+    <a data-go="more" data-tab="more"><svg class="ic"><use href="../vendor/lucide.svg#circle-user-round"/></svg>더보기</a>
+  </nav>
+</div>
+<script src="../core/core.js?v=1216205557" data-data="../data/places.json" data-sprite="../vendor/lucide.svg"></script>
+<script src="ui.js?v=1216205557"></script>
+</body>
+</html>

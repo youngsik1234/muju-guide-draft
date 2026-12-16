@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>R1–R4 디자인 시스템 · 무주 현장가이드 리뉴얼</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Noto+Serif+KR:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Pretendard Variable",sans-serif;background:#e7eaee;color:#1c2127}
+header{max-width:1800px;margin:0 auto;padding:28px 28px 6px}h1{margin:0;font-size:26px;letter-spacing:-.03em}header p{color:#5c6670;font-size:14.5px;max-width:62em;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px;max-width:1800px;margin:0 auto;padding:14px 28px 40px}
+.b{background:var(--bg);color:var(--ink);padding:30px;font-family:var(--font);border-radius:var(--rl)}
+.b h2{font-size:24px;margin:0;letter-spacing:-.02em}.b .lead{color:var(--sub);font-size:14px;margin:6px 0 20px;line-height:1.55}
+.k{font-size:12px;font-weight:600;color:var(--accent);margin:22px 0 8px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw div{font-size:10.5px;color:var(--sub);text-align:center}.sw i{display:block;width:52px;height:52px;border-radius:calc(var(--rm) * .8);border:1px solid var(--line);margin-bottom:4px}
+.big{font-size:var(--bigsize);font-weight:var(--bigw);line-height:1.1;letter-spacing:-.03em}
+.btns{display:flex;gap:10px}.btn{flex:1;height:52px;display:grid;place-items:center;border-radius:var(--rm);font-weight:650;font-size:15px}
+.btn.p{background:var(--accent);color:var(--on)}.btn.s{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border-radius:var(--rm)}.row b{display:block;font-weight:600}.row small{color:var(--sub);font-size:13px}.row span:last-child{margin-left:auto;font-weight:600}
+.t{font-size:13.5px;line-height:1.6}
+.nav{display:flex;justify-content:space-around;padding:10px;background:var(--surface);border-radius:var(--rl);font-size:11px;color:var(--sub)}.nav .on{color:var(--accent);font-weight:700}
+.r1{--bg:#eef3f7;--surface:#fbfdfe;--ink:#15212c;--sub:#5d6d7b;--accent:#2c6ca3;--on:#fff;--line:#d5dee6;--rl:20px;--rm:12px;--font:"Pretendard Variable";--bigsize:88px;--bigw:200}
+.r2{--bg:#fff;--surface:#f2f4f6;--ink:#1a1d23;--sub:#6c727c;--accent:#2f5bff;--on:#fff;--line:#e2e5e9;--rl:16px;--rm:16px;--font:"SUIT Variable";--bigsize:26px;--bigw:800}
+.r3{--bg:#fff;--surface:#f5f6f4;--ink:#1d2320;--sub:#5f6762;--accent:#1e6a50;--on:#fff;--line:#e1e4e0;--rl:16px;--rm:12px;--font:"Wanted Sans Variable";--bigsize:24px;--bigw:700}
+.r4{--bg:#0e1b2c;--surface:#13243a;--ink:#ede6d8;--sub:#97a3b4;--accent:#cbb48a;--on:#0e1b2c;--line:rgba(203,180,138,.3);--rl:0px;--rm:0px;--font:"Pretendard Variable";--bigsize:56px;--bigw:400}
+.r4 h2,.r4 .big{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400}.r4 .ko{font-family:"Noto Serif KR",serif;color:var(--accent);font-size:13px;letter-spacing:.2em}
+.r4 .btn.s{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}.r4 .row{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{max-width:1800px;margin:0 auto;padding:0 28px 40px;font-size:12.5px;color:#6b7680;line-height:1.7}
+</style>
+</head>
+<body>
+<header><h1>R1–R4 디자인 시스템</h1><p>네 시안은 같은 의미의 토큰(bg·surface·ink·sub·accent·line·모서리·여백)을 쓰고 값만 다르게 둬요. 그래서 기능 코드(core.js)는 하나로 두고, 화면 코드(app.css·ui.js)만 시안별로 따로 만들었어요. Figma 무료 요금제의 호출 한도 때문에 이 페이지를 디자인 시스템 기준 문서로 써요.</p></header>
+<main class="grid" id="g"></main>
+<footer>글꼴: Pretendard·SUIT·Wanted Sans·Noto Serif KR·Cormorant Garamond는 모두 무료 공개 글꼴(OFL)이에요. 아이콘: Lucide(ISC). 3D 아이콘·연출 사진: 로컬 ComfyUI SDXL로 만든 AI 이미지.</footer>
+<script>
+const D=[['r1','R1 프리미엄 미니멀','설원의 공기 — 밝은 눈빛 바탕, 얇은 숫자, 빙하색 하나.','1°','Pretendard 200(숫자)·600(제목)·400(본문). 큰 제목은 스크롤하면 위 막대로 줄어들어요.','떠 있는 알약 탭 4개(오늘·둘러보기·지도·보관함) + 위 검색·긴급','Lucide 선 1.6px. 색은 선택 상태에만.','하늘 사진(날씨·시간에 맞춤) → 고도 두 줄 유리 판 → 크기가 다른 벤토 타일 → 큰 글자 목차',['오늘','둘러보기','지도','보관함']],
+['r2','R2 스마트 라이프','한 번에 끝나는 현장 도구 — 흰 바탕, 굵은 숫자, 코발트 포인트.','지금 리조트는 1°, 이슬비예요','SUIT 800(제목)·650(목록)·500(설명). 숫자는 탭 정렬.','고정 아래 탭 5개(홈·주변·지도·채팅·전체). 상세는 화면 아래 큰 행동 버튼.','바로가기 3D 클레이 아이콘(AI), 목록은 Lucide 2px.','첫 문장에 기온 → 3D 바로가기 8개 → 오른쪽 값이 보이는 줄 → 10px 회색 띠로 구역 구분',['홈','주변','지도','채팅','전체']],
+['r3','R3 프리미엄 여행 플랫폼','큐레이션된 무주 — 큰 장면(연출 표시)과 실제 위치 지도 조각.','눈 오는 날, 뜨끈한 한 그릇','Wanted Sans 700(제목)·600(카드 이름)·400(본문).','검색 알약 + 분류 아이콘 줄 + 아래 탭 5개 + 지도↔목록 떠 있는 버튼. 내리면 탭이 숨어요.','Lucide 1.75px. 하트만 장밋빛으로 채움.','4:5 컬렉션 가로 넘김 → 3:2 지도 조각 카드 → 상세의 "이 근처" 넘김',['둘러보기','저장','현장','채팅','더보기']],
+['r4','R4 럭셔리 스키 리조트','덕유산의 밤 — 남색 위 샴페인 금색 가는 선. 영문 세리프 + 한글 명조.','Tonight','Cormorant Garamond 이탤릭(영문 제목) + Noto Serif KR(한글 소제목) + Pretendard 350(본문).','서랍 메뉴 + 세 단어 도크(Resort·Explore·Concierge). 모서리 0.','Lucide 1.25px 금색.','몰입형 첫 화면(천천히 확대) → 금색 선 장부 2열 → 큰 이미지 판 → 선으로 나눈 목록, 야간 지도',['Resort','Explore','Concierge']]];
+document.getElementById('g').innerHTML=D.map(([c,n,lead,big,type,nav,icon,struct,tabs])=>`<section class="b ${c}"><h2>${c==='r4'?'Deogyusan at night':n}</h2>${c==='r4'?`<p class="ko">${n}</p>`:''}<p class="lead">${lead}</p>
+<p class="k">색</p><div class="sw">${['bg','surface','ink','sub','accent','line'].map(k=>`<div><i style="background:var(--${k})"></i>${k}</div>`).join('')}</div>
+<p class="k">글꼴</p><p class="big">${big}</p><p class="t" style="margin-top:8px">${type}</p>
+<p class="k">버튼</p><div class="btns"><span class="btn p">길안내</span><span class="btn s">전화</span></div>
+<p class="k">목록</p><div class="row"><span><b>맷돌송가네순두부</b><small>두부전문점 · 매일 07:00~21:00</small></span><span>3.7km</span></div>
+<p class="k">내비게이션</p><div class="nav">${tabs.map((t,i)=>`<span class="${i?'':'on'}">${t}</span>`).join('')}</div><p class="t" style="margin-top:8px">${nav}</p>
+<p class="k">아이콘</p><p class="t">${icon}</p><p class="k">대표 구조</p><p class="t">${struct}</p>
+<p class="k">모서리·여백</p><p class="t">큰 판 ${getComputedStyle(document.documentElement)&&''}${{r1:'20px',r2:'16px',r3:'16px',r4:'0'}[c]} · 버튼 ${{r1:'12px',r2:'16px',r3:'12px',r4:'0'}[c]} · 좌우 여백 ${{r1:'16px',r2:'20px',r3:'20px',r4:'24px'}[c]}</p></section>`).join('');
+</script>
+</body>
+</html>

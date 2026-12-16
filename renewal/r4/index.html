@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="description" content="무주 현장가이드 리뉴얼 디자인 시안 (비공식, 비교용)"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><path d=%22M3 27 13 9l5 8 3-4 8 14z%22 fill=%22%23cbb48a%22/></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e1b2c">
+<title>R4 럭셔리 스키 리조트 · 무주 현장가이드 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../core/base.css?v=1216205557">
+<link rel="stylesheet" href="app.css?v=1216205557">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <svg viewBox="0 0 120 120" class="mono"><circle cx="60" cy="60" r="54"/><path d="M32 82 L48 40 L60 66 L72 40 L88 82"/></svg>
+  <p class="sp-en">Muju Deogyusan</p><p class="sp-ko">무주 현장가이드</p>
+</div>
+<div class="app">
+  <header class="hdr" id="hdr">
+    <button class="menu-btn" id="menuBtn" aria-label="전체 메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+    <button class="hdr-back" data-back aria-label="뒤로"><svg class="ic"><use href="../vendor/lucide.svg#arrow-left"/></svg></button>
+    <p class="hdr-t" id="hdrT"><em>Muju</em></p>
+    <button class="hdr-r" data-go="search" aria-label="검색"><svg class="ic"><use href="../vendor/lucide.svg#search"/></svg></button>
+  </header>
+  <main id="view"></main>
+  <nav class="dock" aria-label="주요 메뉴">
+    <a data-go="home" data-tab="home"><em>Resort</em><span>리조트</span></a>
+    <a data-go="explore" data-tab="explore"><em>Explore</em><span>둘러보기</span></a>
+    <a data-go="concierge" data-tab="concierge"><em>Concierge</em><span>컨시어지</span></a>
+  </nav>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-in">
+    <button class="drawer-x" id="drawerX" aria-label="메뉴 닫기"><svg class="ic"><use href="../vendor/lucide.svg#x"/></svg></button>
+    <ul id="drawerList"></ul>
+    <p class="drawer-f">리조트와 관계없는 비공식 안내 · 시안</p>
+  </div>
+</div>
+<script src="../vendor/motion.js?v=1216205557" defer></script>
+<script src="../core/core.js?v=1216205557" data-data="../data/places.json" data-sprite="../vendor/lucide.svg"></script>
+<script src="ui.js?v=1216205557" defer></script>
+</body>
+</html>
