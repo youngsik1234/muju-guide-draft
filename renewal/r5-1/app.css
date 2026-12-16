@@ -563,3 +563,19 @@ body[data-route=home] .hdr:not(.solid) .brand .unof{opacity:.85}
 .pin5 .p.on .pf{fill:#176BFF}
 [data-theme=night] .pin5 .pf{fill:#F8FAFC;stroke:#081426}[data-theme=night] .pin5 .pc{fill:#081426}
 [data-theme=night] .pin5 .p.on .pf{fill:#E8C98B}
+
+/* 리프트·렌탈 요금표 */
+.flab{margin:14px 0 6px;font-size:13.5px;font-weight:750;color:var(--sub)}
+.flab:first-of-type{margin-top:4px}
+.ftab{width:100%;border-collapse:collapse;font-size:15px}
+.ftab th,.ftab td{padding:11px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ftab thead th{padding-top:4px;font-size:12.5px;font-weight:650;color:var(--sub)}
+.ftab tbody th{font-weight:650;color:var(--ink)}
+.ftab .num{text-align:right;font-weight:720;color:var(--ink);white-space:nowrap}
+.ftab thead .num{color:var(--sub);font-weight:650}
+.ftab td small{font-size:12.5px;font-weight:550;color:var(--sub)}
+.ftab.sm{font-size:13.5px}
+.ftab tbody tr:last-child>*{border-bottom:0}
+.fmore{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.fmore summary{min-height:44px;display:flex;align-items:center;font-size:14.5px;font-weight:650;color:var(--accent);cursor:pointer}
+.fnotes{margin:0;padding-left:18px;display:grid;gap:7px;font-size:14px;line-height:1.55;color:var(--sub)}

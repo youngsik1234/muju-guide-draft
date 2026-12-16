@@ -181,6 +181,32 @@
     fares: [['왕복', 27000, 22000], ['편도', 22000, 18000]], season: '동계 시즌 · 11월 27일 ~ 동계 폐장일',
     hours: '09:00 ~ 16:00 (하행 16:30까지)', note: '스키곤도라는 09:30부터 운행해요. 다른 시기 이용시간은 공식 안내를 확인하세요.',
   };
+  /* ---------- 스키 리프트권·렌탈 요금 (리조트 공식 요금안내 /ski/charge.asp, 2026-12-17 확인, 26/27 시즌) ----------
+     값 순서: [일반 대인, 일반 소인, 정회원 대인, 정회원 소인, 창립회원 대인, 창립회원 소인] */
+  const SKI = {
+    checked: '2026-12-17', src: 'https://www.mdysresort.com/ski/charge.asp', season: '26/27 동계 시즌',
+    lift: {
+      wk: [['3시간권', [63000, 50000, 44100, 35000, 31500, 25000], [73000, 58000, 51100, 40600, 36500, 29000]],
+           ['4시간권', [73000, 58000, 51100, 40600, 36500, 29000], [85000, 68000, 59500, 47600, 42500, 34000]],
+           ['6시간권', [83000, 66000, 58100, 46200, 41500, 33000], [98000, 78000, 68600, 54600, 49000, 39000]]],
+      we: [['3시간권', [77000, 61000, 53900, 42700, 38500, 30500], [87000, 69000, 60900, 48300, 43500, 34500]],
+           ['4시간권', [87000, 69000, 60900, 48300, 43500, 34500], [99000, 79000, 69300, 55300, 49500, 39500]],
+           ['6시간권', [97000, 77000, 67900, 53900, 48500, 38500], [112000, 89000, 78400, 62300, 56000, 44500]]],
+      once: [[23000, 19000], [28000, 23000]],          // 일회권 [리프트만], [곤도라 포함] — 대인, 소인
+    },
+    liftNotes: ['리프트티켓 보증금 1,000원이 더 붙어요. 보증금 환급기에서 돌려받을 수 있어요.',
+      '시간권은 게이트를 통과한 때부터 계산해요. 정설시간(16:00~18:00)은 시간에 넣지 않아요.',
+      '티켓은 당일만 쓸 수 있고 환불·재발급이 안 돼요.',
+      '소인: 2014년 1월 1일 이후 출생 / 대인: 2013년 12월 31일 이전 출생',
+      '스키곤도라·하모니·무주익스프레스는 09:30~15:30 운행(실크로드 슬로프 오픈부터). 스키곤도라는 스키 장비가 있어야 탈 수 있어요.',
+      '부가세 포함 금액이에요. 콘도 회원카드와 신용카드 할인은 함께 받을 수 없어요.'],
+    set: [['4시간권', 33000, 27000], ['6시간권', 38000, 30000], ['2일권', 60000, 45000], ['3일권', 87000, 65000]],
+    single: [['4시간권', [12000, 10000], [8000, 6000], [22000, 18000]], ['6시간권', [14000, 12000], [10000, 8000], [25000, 20000]],
+             ['2일권', [23000, 18000], [15000, 12000], [45000, 36000]], ['3일권', [26000, 23000], [18000, 15000], [54000, 44000]]],
+    wear: [['상의+하의 세트 · 4시간', 21000], ['상의+하의 세트 · 6시간', 24000], ['상의+하의 세트 · 2일권', 35000], ['상의+하의 세트 · 3일권', 45000],
+           ['상의 또는 하의 · 4시간', 10000], ['상의 또는 하의 · 6시간', 15000], ['상의 또는 하의 · 2일권', 20000], ['헬멧 · 1일 1회', 7000]],
+    rentalPhones: [['만선렌탈', '063-320-7312'], ['설천렌탈', '063-320-7308']],
+  };
   const won = n => n.toLocaleString('ko-KR') + '원';
 
   /* ---------- 웹캠·공식 링크 ---------- */
@@ -373,6 +399,6 @@
   window.MG = { $, $$, esc, LS, tel, haptic, reduce, ready, get P() { return P; }, byId, byName, CATS, CAT_EN, CAT_ICON, get SEASON() { return season(); }, season, autoSeason, setSeason, setBg, isNight, applyTheme, QS, prefs, LANG, setLang, kst, DATA, refreshFromSheet, telOf, nearestParking, ORDER, TIP, ZORDER, BASES,
     st, save, origin, km, kmTo, fmtKm, walk, locate, setBase, get me() { return me; }, list, count, zones, navUrl, mapUrl,
     isFav, toggleFav, seen, favs, recents, car, saveCar, delCar, carNav, WMO, weather, get WX() { return WX; }, windNote, lite, get LITE() { return LITE; },
-    GON, won, CAMS, SLOPE, shuttle, SOS, medNear, transport, kids, TOPICS, REASONS, chatUnread, chatSeen, chatList, chatMsgs, chatPost, chatHide, chatBlock, get CHAT() { return CHAT; }, ago, hm,
+    GON, SKI, won, CAMS, SLOPE, shuttle, SOS, medNear, transport, kids, TOPICS, REASONS, chatUnread, chatSeen, chatList, chatMsgs, chatPost, chatHide, chatBlock, get CHAT() { return CHAT; }, ago, hm,
     on, emit, go, back, start, rerender, get route() { return R.cur; }, sheet, toast, leaflet, map, ic, today, mins, nowMin };
 })();

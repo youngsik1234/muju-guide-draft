@@ -6,10 +6,10 @@
   const CAT3 = { '곤도라·스키': 'slope', '렌탈샵': 'rental', '주차장': 'parking', '먹거리': 'food', '카페': 'cafe', '편의점·마트': 'store', '생활편의': 'aid', '숙소·체크인': 'stay', '놀거리': 'play', '골프': 'golf', '명소': 'sight' };
   const iconOf = p => /곤도라/.test(p.n + p.s) && p.b === '곤도라·스키' ? 'gondola' : ['약국', '병원'].includes(p.k) ? 'aid' : p.b === '놀거리' && /계곡|폭포|사찰|관광|산책|전망|등산/.test(p.k + p.s + p.n) ? 'sight' : CAT3[p.b] || 'map';
   const SHORT = { '곤도라·스키': '곤도라·스키', '렌탈샵': '렌탈', '주차장': '주차장', '먹거리': '먹거리', '카페': '카페', '편의점·마트': '편의점', '생활편의': '생활편의', '숙소·체크인': '숙소', '놀거리': '놀거리', '골프': '골프' };
-  const TITLE = { home: '', near: '주변 탐색', cat: '주변 탐색', map: '지도', chat: '현장 채팅', all: '전체', weather: '날씨', status: '현장 상황', gondola: '관광곤도라', shuttle: '셔틀버스', webcams: '실시간 웹캠', slopes: '슬로프 현황',
+  const TITLE = { home: '', near: '주변 탐색', cat: '주변 탐색', map: '지도', chat: '현장 채팅', all: '전체', weather: '날씨', status: '현장 상황', gondola: '관광곤도라', fares: '리프트·렌탈 요금', shuttle: '셔틀버스', webcams: '실시간 웹캠', slopes: '슬로프 현황',
     search: '검색', car: '내 차 위치', parking: '주차장', notices: '공지사항', sos: '긴급 연락', transport: '귀가·교통', kids: '아이와 함께', saved: '즐겨찾기', about: '이 시안에 대해', settings: '언어·계절·테마', place: '', col: '추천', nearby: '주변 명소' };
   const TABS = ['home', 'near', 'map', 'chat', 'all'];
-  const TABOF = { cat: 'near', nearby: 'near', col: 'near', place: 'near', search: 'near', saved: 'all', parking: 'home', car: 'home', shuttle: 'home', gondola: 'home', weather: 'home', webcams: 'home', status: 'home', slopes: 'home', notices: 'home', sos: 'all', transport: 'all', kids: 'all', settings: 'all', about: 'all' };
+  const TABOF = { cat: 'near', nearby: 'near', col: 'near', place: 'near', search: 'near', saved: 'all', parking: 'home', car: 'home', shuttle: 'home', gondola: 'home', fares: 'home', weather: 'home', webcams: 'home', status: 'home', slopes: 'home', notices: 'home', sos: 'all', transport: 'all', kids: 'all', settings: 'all', about: 'all' };
   const deg = v => v == null ? '–' : Math.round(v) + '°';
   const ext = (u, label, cls = 'btn gray block') => `<a class="${cls}" href="${u}" target="_blank" rel="noopener">${label}</a>`;
   const BASE_LABEL = () => MG.st.base === 'me' ? (MG.me ? '내 위치' : '설천하우스') : MG.st.base;
@@ -222,7 +222,7 @@
   V.status = el => {
     el.innerHTML = `<div class="page-h"><h1>현장 상황</h1><p>이 앱이 직접 확인하는 정보와 공식 화면으로 연결하는 정보를 나눠 보여줘요.</p></div>
       <section class="blk"><div class="blk-h"><h2>여기서 바로</h2></div>
-        ${mrow({ go: 'weather', i3: 'weather', t: '고도별 날씨·바람', s: '예보 · Open-Meteo' })}${mrow({ go: 'gondola', i3: 'gondola', t: '관광곤도라', s: '운영시간·요금 (공식 안내 ' + MG.GON.checked + ')' })}
+        ${mrow({ go: 'weather', i3: 'weather', t: '고도별 날씨·바람', s: '예보 · Open-Meteo' })}${mrow({ go: 'gondola', i3: 'gondola', t: '관광곤도라', s: '운영시간·요금 (공식 안내 ' + MG.GON.checked + ')' })}${mrow({ go: 'fares', i3: 'rental', t: '리프트·렌탈 요금', s: '리프트권·장비·의류 (공식 안내 ' + MG.SKI.checked + ')' })}
         ${mrow({ go: 'shuttle', i3: 'shuttle', t: '셔틀버스', s: '시간표 · 2026 시즌' })}${mrow({ go: 'notices', i3: 'notice', t: '공지사항', s: '리조트 공지 자동 확인' })}</section>
       <section class="blk"><div class="blk-h"><h2>공식 화면에서</h2></div>
         ${mrow({ go: 'slopes', i3: 'slope', t: '슬로프 오픈 현황', s: '리조트가 직접 갱신' })}${mrow({ go: 'webcams', i3: 'webcam', t: '실시간 웹캠', s: '설천·만선·설천봉' })}
@@ -257,8 +257,54 @@
       <section class="blk"><div class="blk-h"><h2>설천봉 바람</h2>${tag('live')}</div>
         <div class="rows"><div class="row">${ic('wind')}<span class="rt"><b>평균 바람</b></span><span class="rv num">${t ? Math.round(t.w) + 'm/s' : '–'}</span></div><div class="row">${ic('tornado')}<span class="rt"><b>돌풍</b></span><span class="rv num">${t ? Math.round(t.gust) + 'm/s' : '–'}</span></div></div>
         <div class="box ${windy ? 'red' : 'blue'}" style="margin-top:10px">${t ? MG.windNote(t) : '바람 예보를 확인하고 있어요.'} 예보값이라 실제 운행과 다를 수 있어요.</div></section>
+      <section class="blk">${mrow({ go: 'fares', i3: 'rental', t: '스키 리프트권·렌탈 요금', s: '26/27 시즌 공식 요금' })}</section>
       ${hot.length ? `<section class="blk"><div class="blk-h"><h2>관련 공지</h2></div>${hot.map(x => mrow({ href: x.url, icon: 'megaphone', t: esc(x.title), s: x.date })).join('')}</section>` : ''}
       <div class="cta">${ext(G.src, `${ic('info')}공식 안내`, 'btn gray')}${ext(G.reserve, `${ic('ticket')}예약하기 (공식)`, 'btn')}</div>`;
+  };
+
+  /* ================= 리프트권·렌탈 요금 (공식 요금안내, 코드 안 고정값) ================= */
+  let fTab = 'lift', fDay = null;
+  V.fares = el => {
+    const S = MG.SKI, w = (n => n === 0 || n === 6)(new Date(Date.now() + 9 * 3600e3).getUTCDay());
+    if (!fDay) fDay = w ? 'we' : 'wk';
+    const n = v => v ? v.toLocaleString('ko-KR') : '–';
+    const tbl = (head, rows, cls = '') => `<table class="ftab ${cls}"><thead><tr>${head.map((h, i) => `<th${i ? ' class="num"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td class="num">${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const seg = (key, cur, items) => `<div class="seg" role="tablist" style="margin:2px 0 14px">${items.map(([k, l]) => `<button role="tab" data-${key}="${k}" class="${cur === k ? 'on' : ''}" aria-selected="${cur === k}">${l}</button>`).join('')}</div>`;
+    let body = '';
+    if (fTab === 'lift') {
+      const L = S.lift[fDay];
+      body = `<section class="blk"><div class="blk-h"><h2>리프트권</h2>${tag('off')}</div>
+        ${seg('fd', fDay, [['wk', '주중'], ['we', '주말']])}
+        <p class="flab">리프트만</p>${tbl(['권종', '대인', '소인'], [...L.map(([k, a]) => [k, n(a[0]), n(a[1])]), ['일회권 (1회 탑승)', n(S.lift.once[0][0]), n(S.lift.once[0][1])]])}
+        <p class="flab">스키곤도라 포함</p>${tbl(['권종', '대인', '소인'], [...L.map(([k, , b]) => [k, n(b[0]), n(b[1])]), ['일회권 (1회 탑승)', n(S.lift.once[1][0]), n(S.lift.once[1][1])]])}
+        <p class="note" style="margin-top:8px">오늘은 ${w ? '주말' : '주중'}이에요. 공휴일 요금은 공식 안내를 확인하세요. (단위: 원)</p>
+        <details class="fmore"><summary>콘도 회원 요금 보기</summary>
+          <p class="flab">${fDay === 'we' ? '주말' : '주중'} · 리프트만 (대인 / 소인)</p>${tbl(['권종', '정회원', '창립회원'], L.map(([k, a]) => [k, n(a[2]) + ' / ' + n(a[3]), n(a[4]) + ' / ' + n(a[5])]), 'sm')}
+          <p class="flab">${fDay === 'we' ? '주말' : '주중'} · 스키곤도라 포함 (대인 / 소인)</p>${tbl(['권종', '정회원', '창립회원'], L.map(([k, , b]) => [k, n(b[2]) + ' / ' + n(b[3]), n(b[4]) + ' / ' + n(b[5])]), 'sm')}
+        </details></section>
+        <section class="blk"><div class="blk-h"><h2>알아두세요</h2></div><ul class="fnotes">${S.liftNotes.map(x => `<li>${x}</li>`).join('')}</ul></section>`;
+    } else if (fTab === 'rent') {
+      body = `<section class="blk"><div class="blk-h"><h2>장비 세트</h2>${tag('off')}</div>
+        <p class="note" style="margin:-4px 0 10px">스키: 부츠·폴·플레이트 / 보드: 부츠·데크</p>
+        ${tbl(['권종', '대인', '소인'], S.set.map(([k, a, b]) => [k, n(a), n(b)]))}
+        <p class="flab">단품 (대인 / 소인)</p>${tbl(['권종', '부츠', '폴', '보드 데크'], S.single.map(([k, b, p, d]) => [k, `${n(b[0])}<br><small>${n(b[1])}</small>`, `${n(p[0])}<br><small>${n(p[1])}</small>`, `${n(d[0])}<br><small>${n(d[1])}</small>`]), 'sm')}
+        <p class="note" style="margin-top:8px">2일권은 다음 날 영업 종료까지, 3일권은 그다음 날 영업 종료까지. (단위: 원)</p>
+        <div class="box blue" style="margin-top:12px"><b>할인</b> · 리조트 회원·리조트 호텔 투숙객 50% · 보훈대상자·병역명문가(본인) 50% · 군인·경찰·소방관(본인·가족) 50% · 중복 할인 안 돼요.</div></section>
+        <section class="blk"><div class="blk-h"><h2>리조트 렌탈 문의</h2></div>${S.rentalPhones.map(([k, t]) => mrow({ href: 'tel:' + t.replace(/-/g, ''), icon: 'phone', t: k, s: t })).join('')}</section>`;
+    } else {
+      body = `<section class="blk"><div class="blk-h"><h2>의류·헬멧</h2>${tag('off')}</div>
+        ${tbl(['구분', '일반 요금'], S.wear.map(([k, a]) => [k, n(a)]))}
+        <p class="note" style="margin-top:8px">대인·소인 같은 요금이에요. 만선하우스·설천하우스 모두 같아요. (단위: 원)</p>
+        <div class="box blue" style="margin-top:12px"><b>할인</b> · 리조트 회원 30% · 리조트 호텔 투숙객 20% · 제휴카드 10% · 보훈·병역명문가(본인)·군인·경찰·소방관(본인·가족) 30% · 중복 할인 안 돼요.</div></section>`;
+    }
+    el.innerHTML = `<div class="page-h">${img3('rental', 'lead-ic')}<h1>리프트·렌탈 요금</h1><p>${S.season} · 리조트 공식 요금 (${S.checked} 확인)</p></div>
+      <div class="page" style="padding-top:0">${seg('ft', fTab, [['lift', '리프트권'], ['rent', '장비 렌탈'], ['wear', '의류·헬멧']])}</div>
+      ${body}
+      <section class="blk">${mrow({ go: 'cat/렌탈샵', i3: 'rental', t: '주변 렌탈샵 보기', s: '리조트 밖 렌탈샵은 가게마다 요금이 달라요' })}${mrow({ go: 'gondola', i3: 'gondola', t: '관광곤도라 요금·시간', s: '걸어서 타는 관광용 (스키 리프트권과 별도)' })}</section>
+      <div class="cta">${ext(S.src, `${ic('info')}공식 요금 안내`, 'btn gray block')}</div>
+      <p class="note" style="padding:0 var(--pad) 18px">요금은 리조트 사정에 따라 바뀔 수 있어요. 매표소·렌탈 창구 안내가 우선이에요.</p>`;
+    $$('[data-ft]', el).forEach(b => b.addEventListener('click', () => { fTab = b.dataset.ft; MG.haptic(); MG.rerender(); }));
+    $$('[data-fd]', el).forEach(b => b.addEventListener('click', () => { fDay = b.dataset.fd; MG.haptic(); const y = scrollY; MG.rerender(); scrollTo(0, y); }));
   };
 
   /* ================= 셔틀 ================= */
@@ -318,7 +364,7 @@
       const inR = zs.filter(z => zr(z) < 8), outR = zs.filter(z => zr(z) >= 8);
       const chip = z => `<button class="chp ${zsel === z ? 'on' : ''}" data-z="${esc(z)}">${esc(z)}<span class="num">${cnt[z]}</span></button>`;
       const L = zsel === '전체' ? all : all.filter(p => (p.z || '기타') === zsel);
-      body = `${nearCat === '주차장' ? `<section class="blk" style="padding:12px 16px">${carMini()}</section>` : ''}
+      body = `${nearCat === '주차장' ? `<section class="blk" style="padding:12px 16px">${carMini()}</section>` : ''}${nearCat === '렌탈샵' ? `<section class="blk" style="padding:6px 16px">${mrow({ go: 'fares', i3: 'rental', t: '리조트 공식 리프트권·렌탈 요금', s: '26/27 시즌 · 아래 가게들은 요금이 각각 달라요' })}</section>` : ''}
         <section class="blk"><div class="blk-h"><h2>${esc(nearCat)} <span class="num" style="color:var(--sub);font-weight:600">${all.length}곳</span></h2><a class="chp" data-go="map/${encodeURIComponent(nearCat)}">${ic('map')}지도로 보기</a></div>
           <div class="chips scroll" style="margin:0 -16px;padding:2px 16px 6px"><button class="chp ${zsel === '전체' ? 'on' : ''}" data-z="전체">가까운 순<span class="num">${all.length}</span></button>${baseBtn()}</div>
           ${inR.length ? `<p class="zlab">리조트 안</p><div class="chips">${inR.map(chip).join('')}</div>` : ''}${outR.length ? `<p class="zlab">리조트 밖 · 인근</p><div class="chips">${outR.map(chip).join('')}</div>` : ''}
@@ -515,7 +561,7 @@
   V.all = el => {
     const g = (h, items) => `<section class="blk"><div class="blk-h"><h2>${h}</h2></div><div class="allgrid">${items.map(([go, i, t]) => `<a data-go="${go}">${img3(i)}${t}</a>`).join('')}</div></section>`;
     el.innerHTML = `<div class="page-h"><h1>전체</h1><p>무주 현장가이드의 모든 기능이에요.</p></div>
-      ${g('리조트', [['weather', 'weather', '날씨'], ['gondola', 'gondola', '곤도라'], ['shuttle', 'shuttle', '셔틀버스'], ['slopes', 'slope', '슬로프'], ['webcams', 'webcam', '웹캠'], ['notices', 'notice', '공지사항']])}
+      ${g('리조트', [['weather', 'weather', '날씨'], ['gondola', 'gondola', '곤도라'], ['fares', 'rental', '리프트·렌탈 요금'], ['shuttle', 'shuttle', '셔틀버스'], ['slopes', 'slope', '슬로프'], ['webcams', 'webcam', '웹캠'], ['notices', 'notice', '공지사항']])}
       ${g('찾기', [['search', 'map', '검색'], ['near', 'sight', '주변 탐색'], ['near/먹거리', 'food', '먹거리'], ['near/카페', 'cafe', '카페'], ['near/숙소·체크인', 'stay', '숙소·체크인'], ['near/렌탈샵', 'rental', '렌탈샵'], ['near/편의점·마트', 'store', '편의점·마트'], ['near/생활편의', 'aid', '생활편의'], ['nearby', 'sight', '주변 명소'], ['near/놀거리', 'play', '놀거리'], ['near/골프', 'golf', '골프'], ['map', 'map', '지도']])}
       ${g('현장 도움', [['car', 'car', '내 차 위치'], ['parking', 'parking', '주차장'], ['transport', 'taxi', '귀가·교통'], ['kids', 'kids', '아이와 함께'], ['chat', 'chat', '현장 채팅'], ['sos', 'sos', '긴급 연락']])}
       <section class="blk"><div class="blk-h"><h2>설정</h2></div>
