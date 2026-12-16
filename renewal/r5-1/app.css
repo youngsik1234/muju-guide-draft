@@ -579,3 +579,24 @@ body[data-route=home] .hdr:not(.solid) .brand .unof{opacity:.85}
 .fmore{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
 .fmore summary{min-height:44px;display:flex;align-items:center;font-size:14.5px;font-weight:650;color:var(--accent);cursor:pointer}
 .fnotes{margin:0;padding-left:18px;display:grid;gap:7px;font-size:14px;line-height:1.55;color:var(--sub)}
+
+/* 렌탈 분류 상단: 공식 요금 바로가기 (눈에 띄는 강조 카드) */
+.fpromo{position:relative;display:flex;align-items:center;gap:14px;min-height:124px;padding:18px 10px 18px 16px;border-radius:22px;background:var(--spot);color:var(--spot-ink);box-shadow:0 10px 24px rgba(23,107,255,.24);overflow:hidden;isolation:isolate}
+.fpromo::after{content:"";position:absolute;right:-50px;top:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),rgba(255,255,255,0));z-index:-1}
+.fp-ic{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.95);box-shadow:0 6px 14px rgba(0,0,0,.16)}
+.fp-ic img{width:56px;height:56px}
+.fp-tx{flex:1;min-width:0}
+.fp-k{display:flex;white-space:nowrap;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:var(--spot-sub)}
+.fpromo .src{background:rgba(255,255,255,.22);color:#fff}
+.fpromo b{display:block;margin-top:4px;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.fp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.fp-chips>span{padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12.5px;font-weight:600;color:var(--spot-ink)}
+.fp-chips em{font-style:normal;font-weight:800}
+.fpromo .chev{flex:none;width:22px;height:22px;color:var(--spot-ink);opacity:.9}
+[data-theme=night] .fpromo{border:1px solid var(--gold-line);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+[data-theme=night] .fpromo .src{background:var(--accent-soft);color:var(--accent)}
+[data-theme=night] .fpromo b,[data-theme=night] .fp-chips em,[data-theme=night] .fpromo .chev{color:var(--accent)}
+[data-theme=night] .fp-ic{background:rgba(255,255,255,.08);box-shadow:none}
+[data-theme=night] .fp-chips>span{background:rgba(232,201,139,.12)}
+@media (max-width:370px){.fp-ic{width:60px;height:60px}.fp-ic img{width:46px;height:46px}.fpromo b{font-size:19px}}
+.fpromo .src{white-space:nowrap;flex:none}

@@ -364,7 +364,12 @@
       const inR = zs.filter(z => zr(z) < 8), outR = zs.filter(z => zr(z) >= 8);
       const chip = z => `<button class="chp ${zsel === z ? 'on' : ''}" data-z="${esc(z)}">${esc(z)}<span class="num">${cnt[z]}</span></button>`;
       const L = zsel === '전체' ? all : all.filter(p => (p.z || '기타') === zsel);
-      body = `${nearCat === '주차장' ? `<section class="blk" style="padding:12px 16px">${carMini()}</section>` : ''}${nearCat === '렌탈샵' ? `<section class="blk" style="padding:6px 16px">${mrow({ go: 'fares', i3: 'rental', t: '리조트 공식 리프트권·렌탈 요금', s: '26/27 시즌 · 아래 가게들은 요금이 각각 달라요' })}</section>` : ''}
+      body = `${nearCat === '주차장' ? `<section class="blk" style="padding:12px 16px">${carMini()}</section>` : ''}${nearCat === '렌탈샵' ? `<div class="page" style="padding-top:4px;padding-bottom:6px"><a class="fpromo press" data-go="fares">
+          <span class="fp-ic">${img3('rental')}</span>
+          <span class="fp-tx"><span class="fp-k">${tag('off')}<span>26/27 시즌</span></span><b>리조트 리프트권·렌탈 요금</b>
+            <span class="fp-chips"><span>리프트 3시간권 <em class="num">${MG.SKI.lift.wk[0][1][0].toLocaleString('ko-KR')}원~</em></span><span>장비 세트 <em class="num">${MG.SKI.set[0][1].toLocaleString('ko-KR')}원~</em></span></span></span>
+          ${ic('chevron-right', 'ic chev')}</a>
+          <p class="note" style="margin:8px 4px 0">아래 렌탈샵은 리조트 밖 가게라 요금이 가게마다 달라요.</p></div>` : ''}
         <section class="blk"><div class="blk-h"><h2>${esc(nearCat)} <span class="num" style="color:var(--sub);font-weight:600">${all.length}곳</span></h2><a class="chp" data-go="map/${encodeURIComponent(nearCat)}">${ic('map')}지도로 보기</a></div>
           <div class="chips scroll" style="margin:0 -16px;padding:2px 16px 6px"><button class="chp ${zsel === '전체' ? 'on' : ''}" data-z="전체">가까운 순<span class="num">${all.length}</span></button>${baseBtn()}</div>
           ${inR.length ? `<p class="zlab">리조트 안</p><div class="chips">${inR.map(chip).join('')}</div>` : ''}${outR.length ? `<p class="zlab">리조트 밖 · 인근</p><div class="chips">${outR.map(chip).join('')}</div>` : ''}
